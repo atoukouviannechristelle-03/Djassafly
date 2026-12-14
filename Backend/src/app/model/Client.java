@@ -2,37 +2,45 @@ package app.model;
 
 public class Client {
     private int id;
-    private String nom;
-    private String prenoms;
-    private String telephone;
-    private String MotDePasse;
+    private int idUtilisateur;
+    private String adresse;
+    private String ville;
+    private String pays;
 
-    public Client(int id, String nom, String prenoms, String telephone, String MDP_client) {
+    public Client(int id, int idUtilisateur, String adresse, String ville, String pays) {
         this.id = id;
-        this.nom = nom;
-        this.prenoms = prenoms;
-        this.telephone = telephone;
-        this.MotDePasse = MDP_client;
+        this.idUtilisateur = idUtilisateur;
+        this.adresse = adresse;
+        this.ville = ville;
+        this.pays = pays;
     }
+
+    public Client(int idUtilisateur, String adresse, String ville, String pays){
+        this.idUtilisateur= idUtilisateur;
+        this.adresse = adresse;
+        this.ville = ville;
+        this.pays = pays;
+    }
+
 
     public int getId() {
         return this.id;
     }
 
-    public String getNom() {
-        return this.nom;
+    public int getIdUtilisateur() {
+        return this.idUtilisateur;
     }
 
-    public String getPrenoms() {
-        return this.prenoms;
+    public String getAdresse() {
+        return this.adresse;
     }
 
-    public String getTelephone() {
-        return this.telephone;
+    public String getVille() {
+        return this.ville;
     }
 
-    public String getMotDePasse() {
-        return this.MotDePasse;
+    public String getPays() {
+        return this.pays;
     }
 
 }

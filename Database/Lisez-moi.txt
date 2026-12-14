@@ -1,0 +1,248 @@
+# DJASSAFLY — Documentation de la base de données
+
+## 1. Présentation du projet
+
+DJASSAFLY est une plateforme qui facilite l'achat de produits sur des sites de commerce en ligne internationaux tels que SHEIN, Amazon et AliExpress, ainsi que leur acheminement vers la Côte d'Ivoire.
+
+La base de données DJASSAFLY permet de gérer :
+- Les utilisateurs et leurs profils.
+- Les clients et les transitaires.
+- Les commandes et les articles.
+- Les paiements.
+- Les livraisons et leur suivi.
+- Les notifications.
+- L'historique des changements de statut des commandes.
+
+## 2. Informations techniques
+
+| Élément | Technologie |
+|---|---|
+| Système de gestion de base de données | PostgreSQL |
+| Nom de la base | `djassafly` |
+| Langage SQL | SQL |
+| Connexion prévue | JDBC |
+| Application | Java / JavaFX |
+
+## 3. Organisation de la base de données
+
+La base de données est composée de 9 tables.
+
+| Table | Rôle |
+|---|---|
+| `utilisateur` | Stocke les informations des comptes et leurs rôles. |
+| `client` | Stocke les informations complémentaires des clients. |
+| `transitaire` | Stocke les informations des entreprises de transit. |
+| `commande` | Enregistre les commandes passées par les clients. |
+| `article` | Contient les produits associés aux commandes. |
+| `paiement` | Enregistre les paiements et leurs informations. |
+| `livraison` | Gère les informations relatives à l'expédition et au suivi. |
+| `notification` | Stocke les messages destinés aux clients. |
+| `historique_statut` | Conserve les changements de statut des commandes. |
+
+## 4. Gestion des rôles et des utilisateurs
+
+### 4.1 Les trois rôles
+
+Le système utilise trois rôles définis dans la colonne `role` de la table `utilisateur`.
+
+**CLIENT**
+
+Le client peut notamment :
+- Créer un compte et se connecter.
+- Consulter ses informations.
+- Ajouter des produits à une commande.
+- Consulter ses commandes.
+- Effectuer un paiement simulé.
+- Consulter le suivi de ses livraisons.
+- Recevoir des notifications.
+
+**ADMIN**
+
+L'administrateur assure la gestion générale de la plateforme :
+- Gestion des utilisateurs.
+- Consultation et gestion des commandes.
+- Suivi des paiements.
+- Gestion des livraisons.
+- Gestion des transitaires.
+- Mise à jour des statuts.
+
+**TRANSITAIRE**
+
+Le transitaire intervient dans la partie logistique :
+- Consulter les livraisons qui lui sont attribuées.
+- Mettre à jour les informations d'expédition.
+- Renseigner les numéros de suivi.
+- Mettre à jour les statuts de livraison.
+
+### 4.2 Pourquoi une seule table utilisateur ?
+
+Nous avons choisi de centraliser les comptes dans une seule table : `utilisateur`.
+
+La colonne `role` permet de distinguer les différents types de comptes :
+- `CLIENT`
+- `ADMIN`
+- `TRANSITAIRE`
+
+Nous avons décidé que tous les administrateurs possèdent le même rôle `ADMIN` et les mêmes permissions. Il n'est donc pas nécessaire de créer plusieurs profils d'administrateurs ou une table supplémentaire pour leurs rôles.
+
+Les informations propres aux clients et aux transitaires sont conservées dans leurs tables respectives.
+
+### 4.3 Création des comptes
+
+- Lorsqu'un utilisateur s'inscrit publiquement, son compte est créé avec le rôle `CLIENT`, puis son profil est enregistré dans la table `client`.
+- Les comptes `ADMIN` sont créés de manière contrôlée.
+- Les comptes `TRANSITAIRE` sont créés par un administrateur autorisé, puis associés à une fiche dans la table `transitaire`.
+
+**Important :** le formulaire d'inscription public ne doit pas permettre à un utilisateur de choisir lui-même le rôle `ADMIN` ou `TRANSITAIRE`.
+
+La création du compte et de son profil associé doit être réalisée dans une transaction afin de garantir la cohérence des données.
+
+## 5. Relations entre les tables
+
+Les principales relations sont les suivantes :
+
+- Un utilisateur peut posséder un profil client ou un profil transitaire.
+- Un client peut passer plusieurs commandes.
+- Une commande appartient à un seul client.
+- Une commande peut contenir plusieurs articles.
+- Une commande peut avoir plusieurs enregistrements de paiement.
+- Une commande peut être associée à une livraison.
+- Un transitaire peut être associé à plusieurs livraisons.
+- Un client peut recevoir plusieurs notifications.
+- Une commande peut posséder plusieurs entrées dans l'historique de statut.
+
+Les clés étrangères assurent la cohérence entre les différentes tables.
+
+## 6. Fonctionnement des commandes
+
+Lorsqu'un client passe une commande :
+
+1. Le client ajoute les produits souhaités.
+2. Les articles sont enregistrés dans la table `article`.
+3. La commande est enregistrée dans la table `commande`.
+4. Le montant des articles, les frais de service et les frais de livraison sont pris en compte.
+5. Le montant total est calculé.
+6. Le statut de la commande évolue au fur et à mesure de son traitement.
+
+La formule utilisée est :
+
+**Montant total = Montant des articles + Frais de service + Frais de livraison**
+
+## 7. Gestion des paiements
+
+La table `paiement` permet d'enregistrer les paiements associés aux commandes.
+
+Les moyens de paiement prévus pour le prototype sont :
+
+- `ORANGE_MONEY`
+- `MTN_MOBILE_MONEY`
+- `WAVE`
+
+Les statuts de paiement prévus sont :
+
+- `EN_ATTENTE`
+- `REUSSI`
+- `ECHOUE`
+
+Les informations enregistrées comprennent :
+- L'identifiant du paiement.
+- L'identifiant de la commande.
+- Le montant payé.
+- Le moyen de paiement.
+- Le statut du paiement.
+- La référence de transaction.
+- La date du paiement.
+
+**Important :** dans le cadre du projet universitaire, les paiements sont simulés. Il ne s'agit pas d'une intégration réelle des API Orange Money, MTN ou Wave.
+
+## 8. Gestion des livraisons
+
+La table `livraison` permet de suivre l'acheminement des commandes.
+
+Elle contient notamment :
+- Le numéro de suivi.
+- Le transitaire responsable.
+- La date d'expédition.
+- La date prévue de livraison.
+- La date réelle de livraison.
+- Le statut de livraison.
+- L'adresse de destination.
+
+Le transitaire peut mettre à jour les informations de suivi selon l'évolution de la livraison.
+
+## 9. Historique et notifications
+
+### Historique des statuts
+
+La table `historique_statut` conserve les changements de statut d'une commande.
+
+Elle permet de retrouver :
+- L'ancien statut.
+- Le nouveau statut.
+- La date de modification.
+- Un commentaire éventuel.
+
+### Notifications
+
+La table `notification` permet d'enregistrer les messages destinés aux clients, par exemple :
+- Confirmation de commande.
+- Confirmation de paiement.
+- Mise à jour de livraison.
+- Information sur l'expédition.
+
+L'envoi effectif des notifications est géré par le backend.
+
+## 10. Contraintes et règles de gestion
+
+La base utilise notamment :
+- Des clés primaires pour identifier les enregistrements.
+- Des clés étrangères pour relier les tables.
+- Des contraintes `NOT NULL` pour les informations obligatoires.
+- Des contraintes `UNIQUE` pour certaines informations comme l'adresse e-mail.
+- Des contraintes `CHECK` pour contrôler certaines valeurs.
+
+Des vérifications de cohérence sont également prévues pour les montants :
+- Les montants des commandes ne doivent pas être négatifs.
+- Le total doit correspondre à la somme des montants et des frais.
+- Le prix unitaire des articles ne doit pas être négatif.
+- Le montant payé ne doit pas être négatif.
+- Les moyens de paiement et les statuts de paiement sont limités aux valeurs prévues.
+
+## 11. Consignes pour l'équipe Frontend
+
+L'équipe Frontend doit tenir compte des éléments suivants :
+
+1. Les formulaires de connexion et d'inscription utilisent les informations de la table `utilisateur`.
+2. Le rôle d'un utilisateur détermine les interfaces auxquelles il peut accéder.
+3. Un client ne doit consulter que ses propres commandes et informations.
+4. Les administrateurs partagent le même rôle `ADMIN`.
+5. Les transitaires disposent d'une interface adaptée à la gestion des livraisons qui leur sont attribuées.
+6. Les moyens de paiement à afficher sont Orange Money, MTN Mobile Money et Wave.
+7. Les paiements sont simulés dans cette version universitaire.
+8. Les montants totaux doivent être calculés par le backend et vérifiés par la base de données.
+
+Les contrôles d'accès doivent être appliqués par le backend : masquer un bouton dans l'interface ne suffit pas à sécuriser une opération.
+
+## 12. Organisation des fichiers
+
+Le dossier `Database` contient les fichiers liés à la base de données :
+
+```text
+Database/
+│
+├── schema.sql
+├── test_data.sql
+└── README.md
+```
+
+- `schema.sql` : création des neuf tables et de leurs relations.
+- `test_data.sql` : données fictives destinées aux tests.
+- `README.md` : documentation de la structure et des règles de gestion.
+
+## 13. Conclusion
+
+La base de données DJASSAFLY constitue le socle de stockage et de gestion des informations de la plateforme.
+
+Elle a été conçue pour assurer la gestion des utilisateurs, des commandes, des articles, des paiements et des livraisons, tout en maintenant la cohérence des données grâce aux relations et aux contraintes SQL.
+
+Elle doit permettre aux équipes Backend et Frontend de travailler avec une structure commune et des règles de gestion clairement définies.

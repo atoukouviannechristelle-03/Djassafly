@@ -4,10 +4,10 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import app.model.*;
 import app.service.*;
-
+import app.dao.UtilisateurDAO;
+import app.util.MotDePasse;
 public class Main {
-
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         try (Connection c = Database.getConnection()) {
             System.out.println("connexion OK");
         } catch (SQLException e) {
@@ -35,6 +35,20 @@ public class Main {
         } catch (IllegalStateException e) {
             System.out.println("ERREUR attendue : " + e.getMessage());
         }
+        // --- test DAO utilisateur ---
+        UtilisateurDAO udao = new UtilisateurDAO();
+
+        Utilisateur u = new Utilisateur(
+                "Kone", "Awa", "awa@mail.ci", "0707070707",
+                MotDePasse.hash("mtfocus777"), Role.CLIENT);
+        udao.creer(u);
+        System.out.println("id genere = " + u.getId());
+
+        Utilisateur relu = udao.trouverParTelephone("0707070707");
+        System.out.println("relu : " + relu.getNom() + " " + relu.getPrenom()
+                + " | role=" + relu.getRole());
+        System.out.println("mdp = " + relu.getMotDePasse());
     }
+
 
 }

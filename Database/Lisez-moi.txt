@@ -192,21 +192,26 @@ La table `notification` permet d'enregistrer les messages destinés aux clients,
 
 L'envoi effectif des notifications est géré par le backend.
 
+
 ## 10. Contraintes et règles de gestion
 
-La base utilise notamment :
-- Des clés primaires pour identifier les enregistrements.
-- Des clés étrangères pour relier les tables.
-- Des contraintes `NOT NULL` pour les informations obligatoires.
-- Des contraintes `UNIQUE` pour certaines informations comme l'adresse e-mail.
-- Des contraintes `CHECK` pour contrôler certaines valeurs.
+La base de données utilise plusieurs contraintes pour garantir la cohérence des informations :
 
-Des vérifications de cohérence sont également prévues pour les montants :
+- Des clés primaires pour identifier chaque enregistrement.
+- Des clés étrangères pour assurer les relations entre les tables.
+- Des contraintes `NOT NULL` pour les champs obligatoires.
+- Des contraintes `UNIQUE` pour éviter les doublons d'adresses e-mail et de profils associés.
+- Des contraintes `CHECK` pour contrôler certaines valeurs, notamment les rôles et les quantités d'articles.
+
+Certaines règles complémentaires seront contrôlées par le backend :
+
 - Les montants des commandes ne doivent pas être négatifs.
-- Le total doit correspondre à la somme des montants et des frais.
-- Le prix unitaire des articles ne doit pas être négatif.
-- Le montant payé ne doit pas être négatif.
-- Les moyens de paiement et les statuts de paiement sont limités aux valeurs prévues.
+- Le montant total doit correspondre à la somme des articles et des frais.
+- Le prix unitaire et le montant payé doivent être positifs ou nuls.
+- Les statuts et les moyens de paiement doivent respecter les valeurs prévues par l'application.
+- Un client ne doit accéder qu'à ses propres informations et commandes.
+
+Les validations doivent être réalisées côté backend et, lorsque cela est nécessaire, renforcées par des contraintes SQL.
 
 ## 11. Consignes pour l'équipe Frontend
 

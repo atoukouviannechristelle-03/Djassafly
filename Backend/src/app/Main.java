@@ -1,12 +1,18 @@
 package app;
-
+import app.util.Database;
+import java.sql.Connection;
+import java.sql.SQLException;
 import app.model.*;
 import app.service.*;
 
 public class Main {
 
     public static void main(String[] args) {
-
+        try (Connection c = Database.getConnection()) {
+            System.out.println("connexion OK");
+        } catch (SQLException e) {
+            System.out.println("ECHEC : " + e.getMessage());
+        }
         Commande commande = new Commande(1);
         commande.ajouter(new Article("Robe", "noire", 125000, 1));
         commande.ajouter(new Article("Sac", "beige", 177500, 1));
@@ -30,4 +36,5 @@ public class Main {
             System.out.println("ERREUR attendue : " + e.getMessage());
         }
     }
+
 }

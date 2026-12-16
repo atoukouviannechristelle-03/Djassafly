@@ -11,7 +11,7 @@ import java.sql.SQLException;
 
 public class UtilisateurDAO {
 
-    // ---------- INSCRIPTION ----------
+
     public void creer(Utilisateur u) throws SQLException {
         String sql = "INSERT INTO utilisateur (nom, prenom, email, telephone, mot_de_passe, role) "
                 + "VALUES (?, ?, ?, ?, ?, ?) RETURNING id_utilisateur";

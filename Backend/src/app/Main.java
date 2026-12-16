@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import app.model.*;
 import app.service.*;
 import app.dao.UtilisateurDAO;
+import app.dao.ClientDAO;
 import app.util.MotDePasse;
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -60,6 +61,12 @@ public class Main {
         } catch (IllegalStateException e) {
             System.out.println("ERREUR attendue : " + e.getMessage());
         }
+
+        // --- test ClientDAO ---
+        ClientDAO cdao = new ClientDAO();
+        Client cli = new Client(u.getId(), "Cocody", "Abidjan", "Cote d'Ivoire");
+        cdao.creer(cli);
+        System.out.println("id client = " + cli.getId());
     }
 
 

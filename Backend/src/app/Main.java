@@ -6,6 +6,11 @@ import app.model.*;
 import app.service.*;
 import app.dao.UtilisateurDAO;
 import app.dao.ClientDAO;
+import app.dao.CommandeDAO;
+import app.dao.ArticleDAO;
+import app.dao.PaiementDAO;
+import app.dao.HistoriqueStatutDAO;
+import java.util.ArrayList;
 import app.util.MotDePasse;
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -15,8 +20,8 @@ public class Main {
             System.out.println("ECHEC : " + e.getMessage());
         }
         Commande commande = new Commande(1);
-        commande.ajouter(new Article("Robe", "noire", 125000, 1));
-        commande.ajouter(new Article("Sac", "beige", 177500, 1));
+        commande.ajouter(new Article("https://exemple.ci/robe", "Robe", "noire", "M", 125000, 1));
+        commande.ajouter(new Article("https://exemple.ci/sac", "Sac", "beige", "U", 177500, 1));
 
         CommandeService service = new CommandeService();
 
@@ -62,11 +67,57 @@ public class Main {
             System.out.println("ERREUR attendue : " + e.getMessage());
         }
 
-        // --- test ClientDAO ---
         ClientDAO cdao = new ClientDAO();
         Client cli = new Client(u.getId(), "Cocody", "Abidjan", "Cote d'Ivoire");
         cdao.creer(cli);
         System.out.println("id client = " + cli.getId());
+
+        Client retrouve = cdao.trouverParIdUtilisateur(u.getId());
+        System.out.println("client retrouve : " + retrouve.getAdresse()
+                + " / " + retrouve.getVille() + " / " + retrouve.getPays());
+
+        // --- test CommandeDAO ---
+        CommandeDAO commandeDAO = new CommandeDAO();
+
+        Commande cmdDb = new Commande(cli.getId());
+        cmdDb.ajouter(new Article("https://exemple.ci/robe", "Robe", "noire", "M", 125000, 1));
+        cmdDb.ajouter(new Article("https://exemple.ci/sac", "Sac", "beige", "U", 177500, 1));
+
+        commandeDAO.creer(cmdDb);
+        System.out.println("id commande = " + cmdDb.getId());
+
+        Paiement paiementDb = service.payer(cmdDb, "WAVE");
+        commandeDAO.mettreAJourStatut(cmdDb);
+
+        ArrayList<Commande> commandes = commandeDAO.trouverParClient(cli.getId());
+        System.out.println("commandes du client : " + commandes.size()
+                + " | statut=" + commandes.get(0).getStatut());
+
+        // --- test ArticleDAO ---
+        ArticleDAO articleDAO = new ArticleDAO();
+        for (Article art : cmdDb.getArticles()) {
+            articleDAO.creer(cmdDb.getId(), art);
+            System.out.println("id article = " + art.getId_article());
+        }
+
+        ArrayList<Article> articlesDb = articleDAO.trouverParCommande(cmdDb.getId());
+        System.out.println("articles de la commande : " + articlesDb.size());
+
+        // --- test PaiementDAO ---
+        PaiementDAO paiementDAO = new PaiementDAO();
+        paiementDAO.creer(paiementDb);
+        System.out.println("id paiement = " + paiementDb.getId());
+
+        ArrayList<Paiement> paiementsDb = paiementDAO.trouverParCommande(cmdDb.getId());
+        System.out.println("paiements de la commande : " + paiementsDb.size()
+                + " | montant=" + paiementsDb.get(0).getMontant()
+                + " | statut=" + paiementsDb.get(0).getStatut());
+
+        // --- test HistoriqueStatutDAO ---
+        HistoriqueStatutDAO historiqueDAO = new HistoriqueStatutDAO();
+        historiqueDAO.creer(cmdDb.getId(), StatutCommande.PANIER, StatutCommande.PAYEE,
+                "Paiement " + paiementDb.getMethode());
+        System.out.println("historique enregistre");
     }
 
 

@@ -42,6 +42,7 @@ public class Client {
     public String getPays() {
         return this.pays;
     }
+
     public void setId(int id){
         this.id=id;
     }

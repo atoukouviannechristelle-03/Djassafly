@@ -23,6 +23,14 @@ public class Paiement {
         return this.id;
     }
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setStatut(StatutPaiement statut) {
+        this.statut = statut;
+    }
+
     public int getIdCommande() {
         return this.idCommande;
     }

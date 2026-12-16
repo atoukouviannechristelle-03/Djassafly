@@ -43,6 +43,10 @@ public class Commande {
     public int getId() {
         return id;
     }
+
+    public int getIdClient() {
+        return this.idClient;
+    }
     public void setId(int id){
         this.id=id;
     }

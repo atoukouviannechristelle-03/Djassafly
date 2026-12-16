@@ -48,6 +48,18 @@ public class Main {
         System.out.println("relu : " + relu.getNom() + " " + relu.getPrenom()
                 + " | role=" + relu.getRole());
         System.out.println("mdp = " + relu.getMotDePasse());
+
+        // --- test AuthService ---
+        AuthService auth = new AuthService();
+
+        Utilisateur connecte = auth.connecter("0707070707", "mtfocus777");
+        System.out.println("connecte : " + connecte.getNom() + " | role=" + connecte.getRole());
+
+        try {
+            auth.connecter("0707070707", "mauvais");
+        } catch (IllegalStateException e) {
+            System.out.println("ERREUR attendue : " + e.getMessage());
+        }
     }
 
 

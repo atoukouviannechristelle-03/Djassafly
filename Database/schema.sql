@@ -13,7 +13,7 @@ CREATE TABLE utilisateur (
     nom VARCHAR(100) NOT NULL,
     prenom VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
-    telephone VARCHAR(20),
+    telephone VARCHAR(20) NOT NULL UNIQUE,
     mot_de_passe VARCHAR(255) NOT NULL,
     role VARCHAR(20) NOT NULL,
 
@@ -61,7 +61,7 @@ CREATE TABLE commande (
     frais_service NUMERIC(12,2) DEFAULT 0,
     frais_livraison NUMERIC(12,2) DEFAULT 0,
     montant_total NUMERIC(12,2) NOT NULL,
-    statut_commande VARCHAR(30) DEFAULT 'EN_ATTENTE',
+   statut_commande VARCHAR(30) DEFAULT 'PANIER',
 
     CONSTRAINT commande_id_client_fkey
         FOREIGN KEY (id_client)

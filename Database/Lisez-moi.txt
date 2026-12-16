@@ -83,7 +83,7 @@ La colonne `role` permet de distinguer les différents types de comptes :
 - `ADMIN`
 - `TRANSITAIRE`
 
-Nous avons décidé que tous les administrateurs possèdent le même rôle `ADMIN` et les mêmes permissions. Il n'est donc pas nécessaire de créer plusieurs profils d'administrateurs ou une table supplémentaire pour leurs rôles.
+Nous avons décidé que tous les administrateurs possèdent le même rôle `ADMIN` et les mêmes permissions. Il n'est donc pas nécessaire de créer plusieurs profils d'administrateurs ou une table supplémentaire pour leurs rôles.Le numéro de téléphone est obligatoire et doit être unique pour chaque utilisateur.
 
 Les informations propres aux clients et aux transitaires sont conservées dans leurs tables respectives.
 
@@ -123,6 +123,7 @@ Lorsqu'un client passe une commande :
 4. Le montant des articles, les frais de service et les frais de livraison sont pris en compte.
 5. Le montant total est calculé.
 6. Le statut de la commande évolue au fur et à mesure de son traitement.
+7.Le statut initial de la commande est automatiquement défini à PANIER.
 
 La formule utilisée est :
 
@@ -210,6 +211,7 @@ Certaines règles complémentaires seront contrôlées par le backend :
 - Le prix unitaire et le montant payé doivent être positifs ou nuls.
 - Les statuts et les moyens de paiement doivent respecter les valeurs prévues par l'application.
 - Un client ne doit accéder qu'à ses propres informations et commandes.
+-La colonne telephone possède les contraintes NOT NULL et UNIQUE.
 
 Les validations doivent être réalisées côté backend et, lorsque cela est nécessaire, renforcées par des contraintes SQL.
 

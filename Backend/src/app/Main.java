@@ -118,6 +118,23 @@ public class Main {
         historiqueDAO.creer(cmdDb.getId(), StatutCommande.PANIER, StatutCommande.PAYEE,
                 "Paiement " + paiementDb.getMethode());
         System.out.println("historique enregistre");
+
+
+        // --- test AuthService.inscrire ---
+        Utilisateur nouveau = auth.inscrire(
+                "Traore", "Ibrahim", "ibrahim@mail.ci",
+                "0505050505", "secret123");
+        System.out.println("inscription OK, id = " + nouveau.getId());
+
+        Utilisateur connecte2 = auth.connecter("0505050505", "secret123");
+        System.out.println("connecte : " + connecte2.getNom() + " | role=" + connecte2.getRole());
+
+        try {
+            auth.inscrire("Traore", "Ibrahim", "ibrahim2@mail.ci",
+                    "0505050505", "autre");
+        } catch (IllegalStateException e) {
+            System.out.println("ERREUR attendue : " + e.getMessage());
+        }
     }
 
 

@@ -9,7 +9,7 @@ import java.sql.SQLException;
 
 public class HistoriqueStatutDAO {
 
-    // ---------- ENREGISTRER UN CHANGEMENT DE STATUT ----------
+    //ENREGISTRER UN CHANGEMENT DE STATUT
     public void creer(int idCommande, StatutCommande ancien, StatutCommande nouveau,
                       String commentaire) throws SQLException {
         String sql = "INSERT INTO historique_statut (id_commande, ancien_statut, nouveau_statut, commentaire) "

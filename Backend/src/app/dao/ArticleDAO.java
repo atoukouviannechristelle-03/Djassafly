@@ -11,7 +11,6 @@ import java.util.ArrayList;
 
 public class ArticleDAO {
 
-    // ---------- CREATION ----------
     public void creer(int idCommande, Article a) throws SQLException {
         String sql = "INSERT INTO article (id_commande, lien_produit, nom_produit, taille, couleur, quantite, prix_unitaire) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id_article";
@@ -35,7 +34,6 @@ public class ArticleDAO {
         }
     }
 
-    // ---------- ARTICLES D'UNE COMMANDE ----------
     public ArrayList<Article> trouverParCommande(int idCommande) throws SQLException {
         ArrayList<Article> liste = new ArrayList<>();
         String sql = "SELECT id_article, lien_produit, nom_produit, taille, couleur, quantite, prix_unitaire "

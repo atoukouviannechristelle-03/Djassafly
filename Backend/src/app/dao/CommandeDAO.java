@@ -13,7 +13,7 @@ import java.util.ArrayList;
 
 public class CommandeDAO {
 
-    // ---------- CREATION ----------
+    //Creation d'une commande
     public void creer(Commande c) throws SQLException {
         int montantArticles = c.calculerTotal();
         int fraisService = new PanierService().calculerFrais(montantArticles);
@@ -39,7 +39,7 @@ public class CommandeDAO {
         }
     }
 
-    // ---------- MISE A JOUR DU STATUT ----------
+    //Mise a jour du statut de la commande
     public void mettreAJourStatut(Commande c) throws SQLException {
         String sql = "UPDATE commande SET statut_commande = ? WHERE id_commande = ?";
 

@@ -12,7 +12,6 @@ import java.util.ArrayList;
 
 public class PaiementDAO {
 
-    // ---------- CREATION ----------
     public void creer(Paiement p) throws SQLException {
         String sql = "INSERT INTO paiement (id_commande, montant_paye, mode_paiement, statut_paiement, reference_transaction) "
                 + "VALUES (?, ?, ?, ?, ?) RETURNING id_paiement";
@@ -34,7 +33,7 @@ public class PaiementDAO {
         }
     }
 
-    // ---------- PAIEMENTS D'UNE COMMANDE ----------
+    //PAIEMENTS D'UNE COMMANDE
     public ArrayList<Paiement> trouverParCommande(int idCommande) throws SQLException {
         ArrayList<Paiement> liste = new ArrayList<>();
         String sql = "SELECT id_paiement, id_commande, montant_paye, mode_paiement, "

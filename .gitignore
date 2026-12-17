@@ -26,3 +26,8 @@ replay_pid*
 Backend/config.properties
 
 .idea/
+# IntelliJ
+.idea/
+*.iml
+out/
+

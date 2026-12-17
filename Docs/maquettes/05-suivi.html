@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DjassaFly — Mes commandes (maquette)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Barre latérale client -->
+  <aside class="sidebar">
+    <div class="side-logo">DjassaFly</div>
+    <div class="side-trait"></div>
+
+    <p class="nav-titre">Mon espace</p>
+    <nav class="nav">
+      <a class="nav-item" href="03-panier.html"><span class="ico">🛒</span> Mon panier</a>
+      <a class="nav-item" href="04-paiement.html"><span class="ico">💳</span> Paiement</a>
+      <a class="nav-item active" href="05-suivi.html"><span class="ico">📦</span> Mes commandes</a>
+    </nav>
+
+    <div class="side-user">
+      <div class="avatar">KA</div>
+      <div class="qui">
+        <strong>Kone Awa</strong>
+        <small>Client · 0707070707</small>
+        <a class="deconnexion" href="01-connexion.html">Se déconnecter</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Contenu -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Mes commandes</h1>
+        <p class="sous">Suivez l'avancement de vos colis, du panier jusqu'à l'arrivée.</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="03-panier.html">+ Nouvelle commande</a>
+    </div>
+
+    <div id="messageSuivi" class="message" role="status" aria-live="polite"></div>
+
+    <div id="listeCommandes"></div>
+  </main>
+</div>
+
+<script>
+  /* ---------- Les 6 statuts, dans l'ordre (comme StatutCommande.java) ---------- */
+  const STATUTS = [
+    { code: 'PANIER',         libelle: 'Panier',               badge: 'b-panier'   },
+    { code: 'PAYEE',          libelle: 'Payée',                badge: 'b-payee'    },
+    { code: 'ACHETEE',        libelle: 'Achetée',              badge: 'b-achetee'  },
+    { code: 'RECUE_ENTREPOT', libelle: "Reçue à l'entrepôt",   badge: 'b-entrepot' },
+    { code: 'EXPEDIEE',       libelle: 'Expédiée',             badge: 'b-expediee' },
+    { code: 'ARRIVEE',        libelle: 'Arrivée',              badge: 'b-arrivee'  }
+  ];
+
+  function indexStatut(code) {
+    const i = STATUTS.findIndex(function (s) { return s.code === code; });
+    return i < 0 ? 0 : i;
+  }
+
+  /* ---------- Statut de la commande #3 (modifiable en mode démo) ---------- */
+  let statutDemo = 'PAYEE';
+  try {
+    const sauve = localStorage.getItem('djassafly_statut');
+    if (sauve && STATUTS.some(function (s) { return s.code === sauve; })) statutDemo = sauve;
+  } catch (e) { /* rien */ }
+
+  const commandes = [
+    {
+      id: 3,
+      date: '16/12/2026',
+      demo: true,
+      articles: [
+        { nom: 'Robe', couleur: 'noire', taille: 'M', quantite: 1, prix: 125000 },
+        { nom: 'Sac',  couleur: 'beige', taille: 'U', quantite: 1, prix: 177500 }
+      ],
+      paiement: { methode: 'Wave', reference: 'SIMU-1797428195580' }
+    },
+    {
+      id: 4,
+      date: '15/12/2026',
+      demo: false,
+      statutFixe: 'PANIER',
+      articles: [
+        { nom: 'Montre', couleur: 'argent', taille: 'L', quantite: 1, prix: 45000 }
+      ],
+      paiement: null
+    }
+  ];
+
+  function fcfa(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+  }
+  function esc(texte) {
+    return String(texte).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function calculerFrais(montantArticles) {
+    return Math.round(montantArticles * 10 / 100) + 500;
+  }
+
+  function afficherMessage(texte, type) {
+    const el = document.getElementById('messageSuivi');
+    el.textContent = texte;
+    el.className = 'message ' + (type || '');
+    el.style.marginBottom = texte ? '16px' : '0';
+  }
+
+  /* ---------- Construire la barre des 6 étapes ---------- */
+  function construireStepper(codeStatut) {
+    const courant = indexStatut(codeStatut);
+    let html = '<div class="stepper">';
+    STATUTS.forEach(function (s, i) {
+      let classe = 'etape';
+      let contenu = i + 1;
+      if (i < courant) { classe += ' fait'; contenu = '✓'; }
+      else if (i === courant) { classe += ' courant'; }
+      html += '<div class="' + classe + '">' +
+        '<div class="rond">' + contenu + '</div>' +
+        '<div class="libelle">' + esc(s.code.replace('_', ' ')) + '</div>' +
+      '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function construireCommande(c) {
+    const statutCode = c.demo ? statutDemo : c.statutFixe;
+    const infoStatut = STATUTS[indexStatut(statutCode)];
+
+    const totalArticles = c.articles.reduce(function (s, a) { return s + a.prix * a.quantite; }, 0);
+    const frais = calculerFrais(totalArticles);
+    const total = totalArticles + frais;
+
+    const lignesArticles = c.articles.map(function (a) {
+      const det = [a.couleur, a.taille].filter(function (v) { return v; }).join(' · ');
+      return '<div class="commande-article">' +
+        '<span class="nom">' + esc(a.nom) +
+          (det ? ' <span class="det">(' + esc(det) + ')</span>' : '') +
+          ' <span class="det">× ' + a.quantite + '</span></span>' +
+        '<span class="prix">' + fcfa(a.prix * a.quantite) + '</span>' +
+      '</div>';
+    }).join('');
+
+    let paye;
+    if (c.paiement) {
+      paye = 'Payée via <strong>' + esc(c.paiement.methode) + '</strong> · Réf. ' + esc(c.paiement.reference);
+    } else {
+      paye = '<a class="lien-rose" href="04-paiement.html">Paiement en attente → payer cette commande</a>';
+    }
+
+    let demo = '';
+    if (c.demo) {
+      const estArrivee = statutCode === 'ARRIVEE';
+      demo = '<div class="demo-zone">' +
+        '<span>Mode démo (simule l\'admin) :</span>' +
+        (estArrivee ? '' :
+          '<button type="button" class="btn btn-outline-rose btn-sm" data-action="avancer">Étape suivante →</button>') +
+        '<button type="button" class="lien-rose" data-action="reset">Réinitialiser</button>' +
+      '</div>';
+    }
+
+    const banner = statutCode === 'ARRIVEE'
+      ? '<div class="arrive-banner">🎉 Votre colis est arrivé à destination !</div>'
+      : '';
+
+    return '<article class="commande">' +
+      '<div class="commande-entete">' +
+        '<div>' +
+          '<p class="commande-num">Commande #' + c.id + '</p>' +
+          '<p class="commande-meta">Passée le ' + esc(c.date) + ' · ' + c.articles.length + ' article' + (c.articles.length > 1 ? 's' : '') + '</p>' +
+        '</div>' +
+        '<span class="badge ' + infoStatut.badge + '">' + esc(infoStatut.libelle) + '</span>' +
+      '</div>' +
+      '<div class="commande-articles">' + lignesArticles + '</div>' +
+      construireStepper(statutCode) +
+      banner +
+      '<div class="commande-pied">' +
+        '<div class="paye">' + paye + '</div>' +
+        '<div class="total">Total : <span>' + fcfa(total) + '</span></div>' +
+      '</div>' +
+      demo +
+    '</article>';
+  }
+
+  function rendre() {
+    document.getElementById('listeCommandes').innerHTML = commandes.map(construireCommande).join('');
+  }
+
+  /* ---------- Actions du mode démo ---------- */
+  document.getElementById('listeCommandes').addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+
+    const action = btn.dataset.action;
+    let index = indexStatut(statutDemo);
+
+    if (action === 'avancer') {
+      if (index >= STATUTS.length - 1) {
+        afficherMessage('La commande est deja arrivee.', 'erreur');
+        return;
+      }
+      index++;
+      statutDemo = STATUTS[index].code;
+      try { localStorage.setItem('djassafly_statut', statutDemo); } catch (err) { /* rien */ }
+      afficherMessage('Statut passé à ' + statutDemo + ' (l\'admin a fait avancer la commande — historique enregistré).', 'succes');
+      rendre();
+    }
+
+    if (action === 'reset') {
+      statutDemo = 'PAYEE';
+      try { localStorage.setItem('djassafly_statut', statutDemo); } catch (err) { /* rien */ }
+      afficherMessage('Démo réinitialisée au statut PAYEE.', 'info');
+      rendre();
+    }
+  });
+
+  rendre();
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bleu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B2A6B"/><stop offset="1" stop-color="#2E3FA3"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E94F8A"/><stop offset="1" stop-color="#F472A6"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="900" fill="#FDF3F7"/>
+
+  <!-- barre latérale -->
+  <rect x="0" y="0" width="252" height="900" fill="url(#bleu)"/>
+  <rect x="0" y="0" width="252" height="5" fill="url(#rose)"/>
+  <circle cx="240" cy="870" r="110" fill="#E94F8A" opacity="0.13"/>
+  <text x="26" y="58" fill="#FFFFFF" font-size="28" font-weight="800" letter-spacing="-0.6">DjassaFly</text>
+  <rect x="26" y="70" width="46" height="4" rx="2" fill="#F472A6"/>
+  <text x="28" y="116" fill="#FFFFFF" opacity="0.5" font-size="10.5" font-weight="700" letter-spacing="1.2">MON ESPACE</text>
+
+  <circle cx="40" cy="154" r="5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="54" y="159" fill="#FFFFFF" opacity="0.82" font-size="14.5" font-weight="600">Mon panier</text>
+  <circle cx="40" cy="202" r="5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="54" y="207" fill="#FFFFFF" opacity="0.82" font-size="14.5" font-weight="600">Paiement</text>
+
+  <rect x="18" y="224" width="216" height="44" rx="10" fill="#FFFFFF" opacity="0.15"/>
+  <rect x="18" y="234" width="4" height="24" rx="2" fill="#F472A6"/>
+  <circle cx="40" cy="246" r="5" fill="#F7B8D3"/>
+  <text x="54" y="251" fill="#FFFFFF" font-size="14.5" font-weight="700">Mes commandes</text>
+
+  <line x1="20" y1="806" x2="232" y2="806" stroke="#FFFFFF" opacity="0.16"/>
+  <circle cx="44" cy="840" r="19" fill="url(#rose)"/>
+  <text x="44" y="845" fill="#FFFFFF" font-size="12" font-weight="800" text-anchor="middle">KA</text>
+  <text x="74" y="836" fill="#FFFFFF" font-size="13" font-weight="700">Kone Awa</text>
+  <text x="74" y="853" fill="#F7B8D3" font-size="11">Client · 0707070707</text>
+
+  <!-- en-tête -->
+  <text x="296" y="76" fill="#1B2A6B" font-size="30" font-weight="800">Mes commandes</text>
+  <text x="296" y="102" fill="#5B6070" font-size="14">Suivez l'avancement de vos colis, du panier jusqu'à l'arrivée.</text>
+  <rect x="1206" y="54" width="196" height="38" rx="9" fill="#FFFFFF" stroke="#EAD6E0" stroke-width="1.5"/>
+  <text x="1304" y="78" fill="#1B2A6B" font-size="13.5" font-weight="700" text-anchor="middle">+ Nouvelle commande</text>
+
+  <!-- ================= COMMANDE #3 (PAYEE) ================= -->
+  <rect x="296" y="126" width="1106" height="340" rx="16" fill="#FFFFFF" stroke="#F0E1E9" stroke-width="1.5"/>
+  <text x="322" y="162" fill="#1B2A6B" font-size="17" font-weight="800">Commande #3</text>
+  <text x="322" y="182" fill="#8A8FA3" font-size="12.5">Passée le 16/12/2026 · 2 articles</text>
+  <rect x="1264" y="142" width="112" height="28" rx="14" fill="#E4E9FB"/>
+  <text x="1320" y="160" fill="#2E3FA3" font-size="11" font-weight="800" text-anchor="middle">PAYÉE</text>
+
+  <text x="322" y="216" fill="#1F2340" font-size="13.5" font-weight="700">Robe <tspan fill="#8A8FA3" font-weight="400">(noire · M) × 1</tspan></text>
+  <text x="1378" y="216" fill="#1F2340" font-size="13.5" font-weight="700" text-anchor="end">125 000 FCFA</text>
+  <text x="322" y="242" fill="#1F2340" font-size="13.5" font-weight="700">Sac <tspan fill="#8A8FA3" font-weight="400">(beige · U) × 1</tspan></text>
+  <text x="1378" y="242" fill="#1F2340" font-size="13.5" font-weight="700" text-anchor="end">177 500 FCFA</text>
+  <line x1="322" y1="258" x2="1378" y2="258" stroke="#F3E8EE"/>
+
+  <!-- stepper : 2e étape (PAYEE) en cours -->
+  <line x1="410" y1="294" x2="1290" y2="294" stroke="#EEF0F6" stroke-width="3"/>
+  <line x1="410" y1="294" x2="586" y2="294" stroke="#F472A6" stroke-width="3"/>
+
+  <circle cx="410" cy="294" r="15" fill="url(#rose)"/>
+  <text x="410" y="299" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">✓</text>
+  <text x="410" y="330" fill="#1B2A6B" font-size="10" font-weight="700" text-anchor="middle">PANIER</text>
+
+  <circle cx="586" cy="294" r="20" fill="none" stroke="#F4A9C6" stroke-width="3" opacity="0.5"/>
+  <circle cx="586" cy="294" r="15" fill="#1B2A6B"/>
+  <text x="586" y="299" fill="#FFFFFF" font-size="12" font-weight="800" text-anchor="middle">2</text>
+  <text x="586" y="330" fill="#1B2A6B" font-size="10" font-weight="700" text-anchor="middle">PAYEE</text>
+
+  <circle cx="762" cy="294" r="15" fill="#EEF0F6"/>
+  <text x="762" y="299" fill="#9AA0B4" font-size="12" font-weight="800" text-anchor="middle">3</text>
+  <text x="762" y="330" fill="#9AA0B4" font-size="10" font-weight="700" text-anchor="middle">ACHETEE</text>
+
+  <circle cx="938" cy="294" r="15" fill="#EEF0F6"/>
+  <text x="938" y="299" fill="#9AA0B4" font-size="12" font-weight="800" text-anchor="middle">4</text>
+  <text x="938" y="330" fill="#9AA0B4" font-size="10" font-weight="700" text-anchor="middle">RECUE ENTREPOT</text>
+
+  <circle cx="1114" cy="294" r="15" fill="#EEF0F6"/>
+  <text x="1114" y="299" fill="#9AA0B4" font-size="12" font-weight="800" text-anchor="middle">5</text>
+  <text x="1114" y="330" fill="#9AA0B4" font-size="10" font-weight="700" text-anchor="middle">EXPEDIEE</text>
+
+  <circle cx="1290" cy="294" r="15" fill="#EEF0F6"/>
+  <text x="1290" y="299" fill="#9AA0B4" font-size="12" font-weight="800" text-anchor="middle">6</text>
+  <text x="1290" y="330" fill="#9AA0B4" font-size="10" font-weight="700" text-anchor="middle">ARRIVEE</text>
+
+  <line x1="322" y1="352" x2="1378" y2="352" stroke="#EAD6E0" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="322" y="382" fill="#5B6070" font-size="13">Payée via <tspan fill="#1F2340" font-weight="700">Wave</tspan> · Réf. SIMU-1797428195580</text>
+  <text x="1378" y="382" fill="#1B2A6B" font-size="16" font-weight="800" text-anchor="end">Total : <tspan fill="#E94F8A">333 250 FCFA</tspan></text>
+
+  <line x1="322" y1="400" x2="1378" y2="400" stroke="#EAD6E0" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="322" y="428" fill="#8A8FA3" font-size="11.5">Mode démo (simule l'admin) :</text>
+  <rect x="522" y="408" width="152" height="30" rx="8" fill="#FFFFFF" stroke="#F4A9C6" stroke-width="1.5"/>
+  <text x="598" y="428" fill="#D63C77" font-size="12" font-weight="700" text-anchor="middle">Étape suivante →</text>
+  <text x="692" y="428" fill="#E94F8A" font-size="12" font-weight="700">Réinitialiser</text>
+
+  <!-- ================= COMMANDE #4 (PANIER) ================= -->
+  <rect x="296" y="480" width="1106" height="290" rx="16" fill="#FFFFFF" stroke="#F0E1E9" stroke-width="1.5"/>
+  <text x="322" y="516" fill="#1B2A6B" font-size="17" font-weight="800">Commande #4</text>
+  <text x="322" y="536" fill="#8A8FA3" font-size="12.5">Passée le 15/12/2026 · 1 article</text>
+  <rect x="1276" y="496" width="100" height="28" rx="14" fill="#EEF0F6"/>
+  <text x="1326" y="514" fill="#5B6070" font-size="11" font-weight="800" text-anchor="middle">PANIER</text>
+
+  <text x="322" y="570" fill="#1F2340" font-size="13.5" font-weight="700">Montre <tspan fill="#8A8FA3" font-weight="400">(argent · L) × 1</tspan></text>
+  <text x="1378" y="570" fill="#1F2340" font-size="13.5" font-weight="700" text-anchor="end">45 000 FCFA</text>
+  <line x1="322" y1="586" x2="1378" y2="586" stroke="#F3E8EE"/>
+
+  <!-- stepper : 1re étape (PANIER) en cours -->
+  <line x1="410" y1="622" x2="1290" y2="622" stroke="#EEF0F6" stroke-width="3"/>
+  <circle cx="410" cy="622" r="20" fill="none" stroke="#F4A9C6" stroke-width="3" opacity="0.5"/>
+  <circle cx="410" cy="622" r="15" fill="#1B2A6B"/>
+  <text x="410" y="627" fill="#FFFFFF" font-size="12" font-weight="800" text-anchor="middle">1</text>
+  <text x="410" y="658" fill="#1B2A6B" font-size="10" font-weight="700" text-anchor="middle">PANIER</text>
+
+  <circle cx="586" cy="622" r="15" fill="#EEF0F6"/>
+  <text x="586" y="627" fill="#9AA0B4" font-size="12" font-weight="800" text-anchor="middle">2</text>
+  <text x="586" y="658" fill="#9AA0B4" font-size="10" font-weight="700" text-anchor="middle">PAYEE</text>
+  <circle cx="762" cy="622" r="15" fill="#EEF0F6"/>
+  <text x="762" y="627" fill="#9AA0B4" font-size="12" font-weight="800" text-anchor="middle">3</text>
+  <text x="762" y="658" fill="#9AA0B4" font-size="10" font-weight="700" text-anchor="middle">ACHETEE</text>
+  <circle cx="938" cy="622" r="15" fill="#EEF0F6"/>
+  <text x="938" y="627" fill="#9AA0B4" font-size="12" font-weight="800" text-anchor="middle">4</text>
+  <text x="938" y="658" fill="#9AA0B4" font-size="10" font-weight="700" text-anchor="middle">RECUE ENTREPOT</text>
+  <circle cx="1114" cy="622" r="15" fill="#EEF0F6"/>
+  <text x="1114" y="627" fill="#9AA0B4" font-size="12" font-weight="800" text-anchor="middle">5</text>
+  <text x="1114" y="658" fill="#9AA0B4" font-size="10" font-weight="700" text-anchor="middle">EXPEDIEE</text>
+  <circle cx="1290" cy="622" r="15" fill="#EEF0F6"/>
+  <text x="1290" y="627" fill="#9AA0B4" font-size="12" font-weight="800" text-anchor="middle">6</text>
+  <text x="1290" y="658" fill="#9AA0B4" font-size="10" font-weight="700" text-anchor="middle">ARRIVEE</text>
+
+  <line x1="322" y1="680" x2="1378" y2="680" stroke="#EAD6E0" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="322" y="710" fill="#E94F8A" font-size="13" font-weight="700">Paiement en attente → payer cette commande</text>
+  <text x="1378" y="710" fill="#1B2A6B" font-size="16" font-weight="800" text-anchor="end">Total : <tspan fill="#E94F8A">50 000 FCFA</tspan></text>
+</svg>

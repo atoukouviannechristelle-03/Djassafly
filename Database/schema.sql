@@ -120,14 +120,14 @@ CREATE TABLE paiement (
         CHECK (montant_paye >= 0),
 
     CONSTRAINT chk_mode_paiement
-        CHECK (
-            mode_paiement IN (
-                'ORANGE_MONEY',
-                'MTN_MOBILE_MONEY',
-                'WAVE',
-                'Carte_visa'
-            )
-        ),
+    CHECK (
+        mode_paiement IN (
+            'WAVE',
+            'ORANGE_MONEY',
+            'MTN_MOMO',
+            'CARTE'
+        )
+    ),
 
     CONSTRAINT chk_statut_paiement
         CHECK (

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>DjassaFly — Guide d'intégration Front-End</title>
+<style>
+  @page { size: A4; margin: 15mm 13mm 15mm 13mm; }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #1F2340;
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- en-tête ---------- */
+  .entete {
+    background: linear-gradient(135deg, #1B2A6B, #2E3FA3);
+    color: #fff;
+    border-radius: 12px;
+    padding: 22px 24px 18px;
+    margin-bottom: 18px;
+  }
+  .entete .marque {
+    display: inline-block;
+    font-size: 11pt;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #F7B8D3;
+    margin-bottom: 6px;
+  }
+  .entete h1 {
+    margin: 0 0 4px;
+    font-size: 22pt;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+  .entete .sous-titre { margin: 0; font-size: 11.5pt; color: #D9DEF5; }
+  .entete .meta { margin: 10px 0 0; font-size: 9pt; color: #F7B8D3; }
+
+  /* ---------- titres ---------- */
+  h2 {
+    color: #1B2A6B;
+    font-size: 14pt;
+    margin: 20px 0 8px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #F472A6;
+    page-break-after: avoid;
+  }
+  h2 .numero {
+    display: inline-block;
+    background: #E94F8A;
+    color: #fff;
+    font-size: 9.5pt;
+    font-weight: 800;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    border-radius: 50%;
+    margin-right: 7px;
+    vertical-align: 1px;
+  }
+  h3 {
+    color: #2E3FA3;
+    font-size: 11pt;
+    margin: 12px 0 4px;
+    page-break-after: avoid;
+  }
+
+  p { margin: 6px 0; }
+
+  /* ---------- encadrés ---------- */
+  .encadre {
+    background: #FDF3F7;
+    border: 1px solid #EAD6E0;
+    border-left: 4px solid #E94F8A;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 10px 0 14px;
+    page-break-inside: avoid;
+  }
+  .encadre strong { color: #1B2A6B; }
+  .encadre ul { margin: 5px 0 0; padding-left: 18px; }
+  .encadre li { margin: 3px 0; }
+
+  .note {
+    background: #EEF1FB;
+    border-left: 4px solid #2E3FA3;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 9.5pt;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+
+  /* ---------- tableaux ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px;
+    font-size: 9pt;
+  }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th {
+    background: #1B2A6B;
+    color: #fff;
+    text-align: left;
+    font-weight: 700;
+    padding: 6px 8px;
+    border: 1px solid #1B2A6B;
+  }
+  td {
+    padding: 5px 8px;
+    border: 1px solid #EAD6E0;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) td { background: #FDF3F7; }
+
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.6pt;
+    background: #F4F0F3;
+    color: #B32763;
+    border-radius: 3px;
+    padding: 1px 4px;
+    word-break: break-word;
+  }
+  td code { background: transparent; padding: 0; color: #1B2A6B; }
+
+  /* ---------- modèles ---------- */
+  .modele {
+    border: 1px solid #EAD6E0;
+    border-radius: 8px;
+    padding: 8px 12px 10px;
+    margin: 8px 0;
+    page-break-inside: avoid;
+  }
+  .modele h3 { margin-top: 2px; }
+  .modele ul { margin: 4px 0; padding-left: 18px; }
+  .modele li { margin: 2px 0; font-size: 9.5pt; }
+  .modele .fourni {
+    display: inline-block;
+    background: #E4F6EC;
+    color: #1B7A4B;
+    font-size: 8pt;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 2px 8px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  /* ---------- parcours ---------- */
+  pre.parcours {
+    background: #1B2A6B;
+    color: #E8EBF9;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.8pt;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+    margin: 8px 0 12px;
+  }
+  pre.parcours .c { color: #F7B8D3; }
+
+  /* ---------- avertissement ---------- */
+  .danger {
+    background: #FEF0F4;
+    border: 1px solid #F2B6CC;
+    border-radius: 8px;
+    padding: 10px 14px;
+    page-break-inside: avoid;
+  }
+  .danger strong { color: #B32763; }
+
+  .pied {
+    margin-top: 22px;
+    padding-top: 8px;
+    border-top: 1px solid #EAD6E0;
+    font-size: 8.5pt;
+    color: #8A8FA3;
+  }
+
+  .eviter { page-break-before: auto; }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="marque">DjassaFly</div>
+  <h1>Guide d'intégration Front-End</h1>
+  <p class="sous-titre">Backend Java SE · PostgreSQL · Version 1</p>
+  <p class="meta">Document destiné au développeur Front-End — 16 décembre 2026</p>
+</header>
+
+<div class="encadre">
+  <strong>À lire avant de commencer</strong>
+  <ul>
+    <li>Le Front appelle <strong>uniquement</strong> <code>app.service.*</code> et <code>app.model.*</code>. Jamais les DAO, ni la base directement, ni de SQL.</li>
+    <li>Les méthodes lancent <code>IllegalStateException</code> : faire un <code>try / catch</code> et afficher <code>e.getMessage()</code> tel quel dans l'écran.</li>
+    <li>Les identifiants (utilisateur, client, commande, paiement) sont remplis par la base : les récupérer via les objets renvoyés, ne pas les inventer.</li>
+  </ul>
+</div>
+
+<h2><span class="numero">1</span>AuthService — comptes (écrans 1 et 2)</h2>
+
+<table>
+  <thead>
+    <tr><th style="width:38%">Méthode</th><th style="width:17%">Renvoie</th><th>À quoi ça sert</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>connecter(telephone, motDePasse)</code></td>
+      <td><code>Utilisateur</code></td>
+      <td>Vérifie le téléphone et le mot de passe. Si OK, renvoie l'utilisateur connecté. Lire <code>getRole()</code> pour router vers l'écran client ou admin.</td>
+    </tr>
+    <tr>
+      <td><code>inscrire(nom, prenom, email, telephone, motDePasse, adresse, ville, pays)</code></td>
+      <td><code>Utilisateur</code></td>
+      <td>Crée le compte <strong>et</strong> la fiche client (adresse de livraison) en base. Renvoie l'utilisateur créé, avec son id rempli.</td>
+    </tr>
+    <tr>
+      <td><code>trouverClient(idUtilisateur)</code></td>
+      <td><code>Client</code></td>
+      <td>À appeler juste après <code>connecter</code> : donne le client lié au compte connecté. <code>client.getId()</code> = l'<strong>idClient</strong> à conserver pour la suite.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2><span class="numero">2</span>CommandeService — panier, paiement, suivi, admin (écrans 3 à 6)</h2>
+
+<table>
+  <thead>
+    <tr><th style="width:38%">Méthode</th><th style="width:17%">Renvoie</th><th>À quoi ça sert</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>enregistrer(commande)</code></td>
+      <td><code>Commande</code></td>
+      <td>Enregistre en base la commande <strong>et tous ses articles</strong>. Remplit <code>commande.getId()</code>. À appeler quand le panier est prêt (facultatif : <code>payer</code> le fait aussi automatiquement).</td>
+    </tr>
+    <tr>
+      <td><code>payer(commande, methode)</code></td>
+      <td><code>Paiement</code></td>
+      <td>Paie la commande : enregistre le paiement, passe le statut à <code>PAYEE</code> et écrit l'historique. Méthodes acceptées : <code>"WAVE"</code>, <code>"ORANGE_MONEY"</code>, <code>"MTN_MOMO"</code>, <code>"CARTE"</code>.</td>
+    </tr>
+    <tr>
+      <td><code>avancer(commande)</code></td>
+      <td><code>void</code></td>
+      <td>Admin : fait passer la commande au statut <strong>suivant</strong> et l'enregistre en base.<br><code>PANIER → PAYEE → ACHETEE → RECUE_ENTREPOT → EXPEDIE → ARRIVEE</code></td>
+    </tr>
+    <tr>
+      <td><code>changerStatut(commande, cible)</code></td>
+      <td><code>void</code></td>
+      <td>Admin : fait passer la commande à un statut choisi, <strong>en avant seulement</strong> (peut sauter une étape, refuse de reculer).</td>
+    </tr>
+    <tr>
+      <td><code>listerParClient(idClient)</code></td>
+      <td><code>ArrayList&lt;Commande&gt;</code></td>
+      <td>Écran « Mes commandes » : les commandes du client, chacune <strong>avec ses articles</strong> remplis.</td>
+    </tr>
+    <tr>
+      <td><code>trouverPaiement(idCommande)</code></td>
+      <td><code>Paiement</code> ou <code>null</code></td>
+      <td>Le paiement d'une commande (méthode, référence, montant, statut) ; <code>null</code> si elle n'est pas encore payée.</td>
+    </tr>
+    <tr>
+      <td><code>listerToutes()</code></td>
+      <td><code>ArrayList&lt;Commande&gt;</code></td>
+      <td>Admin : toutes les commandes (les plus récentes d'abord), avec le nom du client, la date, le montant et le statut.</td>
+    </tr>
+    <tr>
+      <td><code>trouverParId(idCommande)</code></td>
+      <td><code>Commande</code> ou <code>null</code></td>
+      <td>Admin : détail d'une commande, avec ses articles et les infos client (nom, téléphone, adresse).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2><span class="numero">3</span>PanierService — calculs affichés dans le panier (écran 3)</h2>
+
+<table>
+  <thead>
+    <tr><th style="width:38%">Méthode</th><th style="width:17%">Renvoie</th><th>À quoi ça sert</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>calculerFrais(montantArticles)</code></td>
+      <td><code>int</code></td>
+      <td>Les frais de service : 10 % + 500 FCFA (ex. 302 500 → 30 750).</td>
+    </tr>
+    <tr>
+      <td><code>totalAPayer(commande)</code></td>
+      <td><code>int</code></td>
+      <td>Le total à payer : articles + frais (ex. 333 250).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2><span class="numero">4</span>Les modèles (app.model) — ce que le Front lit ou construit</h2>
+
+<div class="modele">
+  <h3>Utilisateur <span class="fourni">fourni par AuthService</span></h3>
+  <ul>
+    <li><code>getId()</code>, <code>getNom()</code>, <code>getPrenom()</code>, <code>getEmail()</code>, <code>getTelephone()</code>, <code>getRole()</code>, <code>getDateCreation()</code>.</li>
+    <li><strong>Attention :</strong> <code>getMotDePasse()</code> renvoie le mot de passe haché. Ne jamais l'afficher.</li>
+    <li>Ne pas construire un <code>Utilisateur</code> soi-même : c'est le rôle de <code>AuthService</code>.</li>
+  </ul>
+</div>
+
+<div class="modele">
+  <h3>Client <span class="fourni">fourni par AuthService.trouverClient</span></h3>
+  <ul>
+    <li><code>getId()</code> (<strong>idClient</strong>), <code>getIdUtilisateur()</code>, <code>getAdresse()</code>, <code>getVille()</code>, <code>getPays()</code>.</li>
+  </ul>
+</div>
+
+<div class="modele">
+  <h3>Commande</h3>
+  <ul>
+    <li>Construction : <code>new Commande(idClient)</code> — le statut de départ est <code>PANIER</code>.</li>
+    <li>Remplir le panier : <code>ajouter(article)</code> pour chaque article.</li>
+    <li>Lecture : <code>getId()</code>, <code>getIdClient()</code>, <code>getStatut()</code>, <code>getArticles()</code>, <code>calculerTotal()</code> (total des articles <strong>sans</strong> les frais).</li>
+    <li>Infos remplies <strong>seulement quand la commande est relue depuis la base</strong> (<code>listerParClient</code>, <code>trouverParId</code>, <code>listerToutes</code>) : <code>getDateCommande()</code> (texte <code>"jj/mm/aaaa"</code>), <code>getMontantTotal()</code> (total avec frais), <code>getNomClient()</code>, <code>getTelephoneClient()</code>, <code>getAdresseClient()</code>.</li>
+    <li>Pour afficher le total avant paiement, utiliser <code>PanierService.totalAPayer(commande)</code>.</li>
+  </ul>
+</div>
+
+<div class="modele">
+  <h3>Article</h3>
+  <ul>
+    <li>Construction : <code>new Article(lienProduit, nom, couleur, taille, prixUnitaire, quantite)</code> — respecter cet ordre.</li>
+    <li>Lecture : <code>getNom()</code>, <code>getLienProduit()</code>, <code>getCouleur()</code>, <code>getTaille()</code>, <code>getPrix_Unitaire()</code>, <code>getQuantite()</code>, <code>total()</code> (= prix × quantité), <code>getId_article()</code>.</li>
+  </ul>
+</div>
+
+<div class="modele">
+  <h3>Paiement <span class="fourni">fourni par CommandeService.payer / trouverPaiement</span></h3>
+  <ul>
+    <li><code>getId()</code>, <code>getIdCommande()</code>, <code>getMontant()</code>, <code>getMethode()</code>, <code>getReference()</code> (ex. <code>SIMU-…</code>), <code>getStatut()</code>.</li>
+  </ul>
+</div>
+
+<div class="modele">
+  <h3>Les énumérations</h3>
+  <ul>
+    <li><code>Role</code> : <code>CLIENT</code>, <code>ADMIN</code>, <code>TRANSITAIRE</code>.</li>
+    <li><code>StatutCommande</code> : <code>PANIER</code>, <code>PAYEE</code>, <code>ACHETEE</code>, <code>RECUE_ENTREPOT</code>, <code>EXPEDIE</code>, <code>ARRIVEE</code>.<br><strong>Attention :</strong> <code>EXPEDIE</code> s'écrit sans « E » final ; pour l'affichage, écrire « Expédiée ».</li>
+    <li><code>StatutPaiement</code> : <code>EN_ATTENTE</code>, <code>REUSSI</code>, <code>ECHOUE</code>.</li>
+  </ul>
+</div>
+
+<h2><span class="numero">5</span>Les erreurs — à afficher telles quelles</h2>
+
+<p>Chaque méthode peut lancer <code>IllegalStateException</code>. Le Front l'attrape et affiche <code>e.getMessage()</code> dans l'écran concerné.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:26%">Méthode</th><th>Message</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>connecter</code></td><td><code>"Numero ou mot de passe incorrect."</code></td></tr>
+    <tr><td><code>inscrire</code></td><td><code>"Ce numero est deja utilise."</code></td></tr>
+    <tr><td><code>payer</code></td><td><code>"Cette commande est deja payee."</code> / <code>"Le panier est vide."</code></td></tr>
+    <tr><td><code>enregistrer</code></td><td><code>"Cette commande est deja enregistree."</code></td></tr>
+    <tr><td><code>avancer</code> / <code>changerStatut</code></td><td><code>"La commande est deja arrivee."</code> / <code>"Retour en arriere interdit."</code> / <code>"Cette commande n'est pas enregistree."</code></td></tr>
+    <tr><td>Toutes</td><td><code>"Erreur de connexion a la base : ..."</code> (problème PostgreSQL)</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="numero">6</span>Parcours type à suivre par le Front</h2>
+
+<pre class="parcours"><span class="c">1. Inscription</span>  auth.inscrire(...)                            <span class="c">→ écran 2</span>
+<span class="c">2. Connexion</span>    auth.connecter(tel, mdp)                      <span class="c">→ écran 1</span>
+<span class="c">3. Client</span>       client = auth.trouverClient(u.getId())        <span class="c">→ garder client.getId()</span>
+<span class="c">4. Panier</span>       commande = new Commande(client.getId())
+                  commande.ajouter(new Article(...)) ...
+                  commandeService.enregistrer(commande)          <span class="c">→ écran 3</span>
+<span class="c">5. Paiement</span>     paiement = commandeService.payer(commande, "WAVE")
+                                                                 <span class="c">→ écran 4</span>
+<span class="c">6. Suivi</span>        commandeService.listerParClient(client.getId())
+                  commandeService.trouverPaiement(commande.getId())
+                                                                 <span class="c">→ écran 5</span>
+<span class="c">7. Admin</span>        commandeService.listerToutes()
+                  commandeService.trouverParId(id)
+                  commandeService.avancer(commande)
+                  commandeService.changerStatut(commande, cible) <span class="c">→ écran 6</span></pre>
+
+<div class="note">
+  <strong>Ordre à respecter dans le panier :</strong> ajouter tous les articles à la commande <em>avant</em> d'appeler <code>enregistrer</code> ou <code>payer</code>. Les articles ajoutés après l'enregistrement ne seront pas sauvegardés.
+</div>
+
+<h2><span class="numero">7</span>À ne jamais appeler depuis le Front</h2>
+
+<div class="danger">
+  <p><strong>Interdit :</strong> <code>UtilisateurDAO</code>, <code>ClientDAO</code>, <code>CommandeDAO</code>, <code>ArticleDAO</code>, <code>PaiementDAO</code>, <code>HistoriqueStatutDAO</code>, <code>Database</code>, <code>MotDePasse</code>, <code>Main</code>.</p>
+  <p style="margin-bottom:0">Ces classes sont le travail interne du backend. Toute la communication passe par <code>AuthService</code>, <code>CommandeService</code> et <code>PanierService</code>.</p>
+</div>
+
+<p class="pied">
+  DjassaFly — Guide d'intégration Front-End · Backend Java SE + PostgreSQL · Version 1 · 16 décembre 2026.<br>
+  Toutes les méthodes décrites dans ce document existent dans le code et ont été testées de bout en bout (inscription, connexion, panier, paiement, suivi, administration).
+</p>
+
+</body>
+</html>

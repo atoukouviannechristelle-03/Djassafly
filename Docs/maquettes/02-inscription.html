@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DjassaFly — Inscription (maquette)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- Panneau gauche -->
+  <section class="gauche">
+    <div class="cercle-haut"></div>
+    <div class="cercle-bas"></div>
+    <h2 class="logo-auth">DjassaFly</h2>
+    <div class="trait-rose"></div>
+    <p class="accroche">Le marché du monde entier, payé en Mobile Money.</p>
+    <p class="sous-titre">Crée ton compte en 1 minute, colle ton premier lien et laisse-nous gérer l'achat, le transport et la livraison.</p>
+  </section>
+
+  <!-- Panneau droit : formulaire -->
+  <section class="droite">
+    <form class="formulaire large" id="formInscription" novalidate>
+      <h1 class="auth">Créer un compte</h1>
+      <p class="sous-auth">Quelques informations et c'est parti pour vos achats.</p>
+
+      <div class="grille-champs">
+        <div class="champ">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" placeholder="Kone" autocomplete="family-name">
+        </div>
+        <div class="champ">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" name="prenom" placeholder="Awa" autocomplete="given-name">
+        </div>
+      </div>
+
+      <div class="champ">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="awa@mail.ci" autocomplete="email">
+      </div>
+
+      <div class="champ">
+        <label for="telephone">Téléphone</label>
+        <input type="tel" id="telephone" name="telephone" placeholder="07 07 07 07 07" autocomplete="tel" inputmode="tel">
+      </div>
+
+      <div class="champ">
+        <label for="motDePasse">Mot de passe</label>
+        <div class="zone">
+          <input type="password" id="motDePasse" name="motDePasse" placeholder="Choisis un mot de passe" autocomplete="new-password">
+          <button type="button" class="oeil" id="voirMdp" title="Afficher / masquer le mot de passe">👁</button>
+        </div>
+      </div>
+
+      <div class="section-titre">Adresse de livraison</div>
+
+      <div class="champ">
+        <label for="adresse">Adresse</label>
+        <input type="text" id="adresse" name="adresse" placeholder="Cocody, rue des Jardins">
+      </div>
+
+      <div class="grille-champs">
+        <div class="champ">
+          <label for="ville">Ville</label>
+          <input type="text" id="ville" name="ville" placeholder="Abidjan">
+        </div>
+        <div class="champ">
+          <label for="pays">Pays</label>
+          <input type="text" id="pays" name="pays" value="Côte d'Ivoire">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-large" id="btnInscrire">S'inscrire</button>
+
+      <div class="message" id="message" role="status" aria-live="polite"></div>
+
+      <p class="bas" style="text-align:center; margin:22px 0 0; color:#5B6070; font-size:14px;">
+        Déjà un compte ?
+        <a class="lien-rose" href="01-connexion.html">Se connecter</a>
+      </p>
+    </form>
+  </section>
+
+</div>
+
+<script>
+  const form = document.getElementById('formInscription');
+  const message = document.getElementById('message');
+  const btn = document.getElementById('btnInscrire');
+  const tel = document.getElementById('telephone');
+  const mdp = document.getElementById('motDePasse');
+
+  function afficher(texte, type) {
+    message.textContent = texte;
+    message.className = 'message ' + (type || '');
+  }
+  function valeur(id) { return document.getElementById(id).value.trim(); }
+
+  // Afficher / masquer le mot de passe
+  document.getElementById('voirMdp').addEventListener('click', function () {
+    const visible = mdp.type === 'text';
+    mdp.type = visible ? 'password' : 'text';
+    this.title = visible ? 'Afficher le mot de passe' : 'Masquer le mot de passe';
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const nom = valeur('nom');
+    const prenom = valeur('prenom');
+    const email = valeur('email');
+    const telephone = tel.value.replace(/\s+/g, '');
+    const motDePasse = mdp.value;
+    const adresse = valeur('adresse');
+    const ville = valeur('ville');
+    const pays = valeur('pays');
+
+    if (nom === '' || prenom === '') {
+      afficher('Renseigne ton nom et ton prénom.', 'erreur'); document.getElementById('nom').focus(); return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      afficher('Adresse email invalide (ex. awa@mail.ci).', 'erreur'); document.getElementById('email').focus(); return;
+    }
+    if (!/^[0-9]{8,15}$/.test(telephone)) {
+      afficher('Numéro de téléphone invalide (ex. 0707070707).', 'erreur'); tel.focus(); return;
+    }
+    if (motDePasse === '') {
+      afficher('Choisis un mot de passe.', 'erreur'); mdp.focus(); return;
+    }
+    if (adresse === '' || ville === '') {
+      afficher('Renseigne ton adresse et ta ville de livraison.', 'erreur');
+      document.getElementById('adresse').focus(); return;
+    }
+
+    // Maquette : simule AuthService.inscrire(...)
+    btn.disabled = true;
+    btn.textContent = 'Inscription...';
+    afficher('', '');
+
+    setTimeout(function () {
+      btn.disabled = false;
+      btn.textContent = "S'inscrire";
+
+      // Numéro de test déjà présent en base (Kone Awa)
+      if (telephone === '0707070707') {
+        afficher('Ce numero est deja utilise.', 'erreur');
+        tel.focus();
+        return;
+      }
+
+      afficher('Compte créé pour ' + prenom + ' ' + nom + ' ! Vous pouvez maintenant vous connecter (rôle CLIENT).', 'succes');
+    }, 500);
+  });
+</script>
+</body>
+</html>

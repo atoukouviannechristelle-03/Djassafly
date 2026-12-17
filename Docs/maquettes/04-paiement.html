@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DjassaFly — Paiement (maquette)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Barre latérale client -->
+  <aside class="sidebar">
+    <div class="side-logo">DjassaFly</div>
+    <div class="side-trait"></div>
+
+    <p class="nav-titre">Mon espace</p>
+    <nav class="nav">
+      <a class="nav-item" href="03-panier.html"><span class="ico">🛒</span> Mon panier</a>
+      <a class="nav-item active" href="04-paiement.html"><span class="ico">💳</span> Paiement</a>
+      <a class="nav-item" href="05-suivi.html"><span class="ico">📦</span> Mes commandes</a>
+    </nav>
+
+    <div class="side-user">
+      <div class="avatar">KA</div>
+      <div class="qui">
+        <strong>Kone Awa</strong>
+        <small>Client · 0707070707</small>
+        <a class="deconnexion" href="01-connexion.html">Se déconnecter</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Contenu -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Paiement</h1>
+        <p class="sous">Réglez votre commande en Mobile Money ou par carte bancaire.</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="03-panier.html">← Retour au panier</a>
+    </div>
+
+    <div class="grille-2">
+
+      <!-- Récapitulatif de la commande -->
+      <div class="col">
+        <div class="card">
+          <h2>Récapitulatif de la commande</h2>
+
+          <div id="zoneVide" class="vide" style="display:none;">
+            Votre panier est vide : il n'y a rien à payer.<br>
+            <a class="lien-rose" href="03-panier.html" style="display:inline-block; margin-top:10px;">← Ajouter des articles</a>
+          </div>
+
+          <div id="zoneRecap">
+            <div id="listeArticles" class="commande-articles"></div>
+
+            <div class="recap-ligne" style="margin-top:10px; border-top:1px dashed #EAD6E0; padding-top:12px;">
+              <span>Total des articles</span>
+              <span id="totalArticles">0 FCFA</span>
+            </div>
+            <div class="recap-ligne">
+              <span>Frais de service <small style="color:#8A8FA3;">(10 % + 500 FCFA)</small></span>
+              <span id="fraisService">0 FCFA</span>
+            </div>
+            <div class="recap-ligne recap-total">
+              <span>Total à payer</span>
+              <span id="totalAPayer">0 FCFA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paiement -->
+      <div class="col">
+        <div class="card sticky">
+
+          <!-- Étape 1 : choix du moyen + payer -->
+          <div id="zonePaiement">
+            <h2>Moyen de paiement</h2>
+
+            <div class="methodes" id="methodes">
+              <div class="methode" data-methode="WAVE" tabindex="0" role="button">
+                <div class="ico" style="color:#1B6FE3;">W</div>
+                <div><strong>Wave</strong><small>Mobile Money</small></div>
+              </div>
+              <div class="methode" data-methode="ORANGE_MONEY" tabindex="0" role="button">
+                <div class="ico" style="color:#F07A1A;">OM</div>
+                <div><strong>Orange Money</strong><small>Mobile Money</small></div>
+              </div>
+              <div class="methode" data-methode="MTN_MOMO" tabindex="0" role="button">
+                <div class="ico" style="color:#C9A200;">M</div>
+                <div><strong>MTN MoMo</strong><small>Mobile Money</small></div>
+              </div>
+              <div class="methode" data-methode="CARTE" tabindex="0" role="button">
+                <div class="ico" style="color:#2E3FA3;">💳</div>
+                <div><strong>Carte bancaire</strong><small>Visa / Mastercard</small></div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-large" id="btnPayer">Payer</button>
+            <div class="message" id="messagePaiement" role="status" aria-live="polite"></div>
+
+            <p class="note">Paiement simulé pour la maquette : aucune somme réelle n'est débitée. En vrai, le Front appellera <strong>CommandeService.payer(commande, méthode)</strong>.</p>
+          </div>
+
+          <!-- Étape 2 : confirmation -->
+          <div id="zoneConfirmation" class="confirmation" style="display:none;">
+            <div class="check-rond">✓</div>
+            <h3>Paiement réussi</h3>
+            <p>Votre commande a bien été payée et passe au statut <strong>PAYEE</strong>.</p>
+
+            <div class="recu">
+              <div class="recap-ligne"><span>Montant payé</span><span id="recuMontant">0 FCFA</span></div>
+              <div class="recap-ligne"><span>Méthode</span><span id="recuMethode">—</span></div>
+              <div class="recap-ligne"><span>Référence</span><span id="recuReference">—</span></div>
+              <div class="recap-ligne"><span>Statut du paiement</span><span style="color:#1B7A4B;">REUSSI</span></div>
+              <div class="recap-ligne"><span>Statut de la commande</span><span style="color:#2E3FA3;">PAYEE</span></div>
+            </div>
+
+            <a class="btn btn-large" href="05-suivi.html" style="text-decoration:none;">Voir mes commandes →</a>
+            <p class="note" style="text-align:center; margin-top:14px;">Vous pouvez suivre l'avancement de votre colis depuis « Mes commandes ».</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  /* ---------- Panier (partagé avec la page panier via localStorage) ---------- */
+  const PANIER_DEFAUT = [
+    { lien: 'https://exemple.ci/robe', nom: 'Robe', couleur: 'noire', taille: 'M', prix: 125000, quantite: 1 },
+    { lien: 'https://exemple.ci/sac',  nom: 'Sac',  couleur: 'beige', taille: 'U', prix: 177500, quantite: 1 }
+  ];
+
+  let panier = PANIER_DEFAUT.map(function (a) { return Object.assign({}, a); });
+  try {
+    const brut = localStorage.getItem('djassafly_panier');
+    if (brut !== null) {
+      const p = JSON.parse(brut);
+      if (Array.isArray(p)) panier = p;
+    }
+  } catch (e) { /* stockage indisponible : on garde le panier par défaut */ }
+  // Panier transmis par la page précédente dans le même onglet
+  try {
+    if (window.name && window.name.indexOf('djassafly_panier=') === 0) {
+      const p = JSON.parse(window.name.substring('djassafly_panier='.length));
+      if (Array.isArray(p)) panier = p;
+    }
+  } catch (e) { /* rien */ }
+
+  const LIBELLES = { WAVE: 'Wave', ORANGE_MONEY: 'Orange Money', MTN_MOMO: 'MTN MoMo', CARTE: 'Carte bancaire' };
+
+  function fcfa(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+  }
+  function esc(texte) {
+    return String(texte).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function calculerFrais(montantArticles) {
+    return Math.round(montantArticles * 10 / 100) + 500;
+  }
+
+  const totalArticles = panier.reduce(function (s, a) { return s + a.prix * a.quantite; }, 0);
+  const frais = panier.length ? calculerFrais(totalArticles) : 0;
+  const totalAPayer = totalArticles + frais;
+
+  /* ---------- Affichage du récapitulatif ---------- */
+  const zoneVide = document.getElementById('zoneVide');
+  const zoneRecap = document.getElementById('zoneRecap');
+  const btnPayer = document.getElementById('btnPayer');
+  const message = document.getElementById('messagePaiement');
+
+  if (panier.length === 0) {
+    zoneVide.style.display = '';
+    zoneRecap.style.display = 'none';
+    btnPayer.disabled = true;
+    btnPayer.textContent = 'Panier vide';
+  } else {
+    document.getElementById('listeArticles').innerHTML = panier.map(function (a) {
+      const details = [a.couleur, a.taille].filter(function (v) { return v; }).join(' · ');
+      return '<div class="commande-article">' +
+        '<span class="nom">' + esc(a.nom) +
+          (details ? ' <span class="det">(' + esc(details) + ')</span>' : '') +
+          ' <span class="det">× ' + a.quantite + '</span></span>' +
+        '<span class="prix">' + fcfa(a.prix * a.quantite) + '</span>' +
+      '</div>';
+    }).join('');
+
+    document.getElementById('totalArticles').textContent = fcfa(totalArticles);
+    document.getElementById('fraisService').textContent = fcfa(frais);
+    document.getElementById('totalAPayer').textContent = fcfa(totalAPayer);
+    btnPayer.textContent = 'Payer ' + fcfa(totalAPayer);
+  }
+
+  function afficherMessage(texte, type) {
+    message.textContent = texte;
+    message.className = 'message ' + (type || '');
+  }
+
+  /* ---------- Choix du moyen de paiement ---------- */
+  let methodeChoisie = null;
+  const cartesMethodes = document.querySelectorAll('.methode');
+
+  function choisirMethode(carte) {
+    cartesMethodes.forEach(function (c) { c.classList.remove('selected'); });
+    carte.classList.add('selected');
+    methodeChoisie = carte.dataset.methode;
+    afficherMessage('', '');
+  }
+
+  cartesMethodes.forEach(function (carte) {
+    carte.addEventListener('click', function () { choisirMethode(carte); });
+    carte.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisirMethode(carte); }
+    });
+  });
+
+  /* ---------- Payer (simulation de CommandeService.payer) ---------- */
+  btnPayer.addEventListener('click', function () {
+    if (panier.length === 0) {
+      afficherMessage('Le panier est vide.', 'erreur');
+      return;
+    }
+    if (!methodeChoisie) {
+      afficherMessage("Choisis un moyen de paiement.", 'erreur');
+      return;
+    }
+
+    btnPayer.disabled = true;
+    btnPayer.textContent = 'Paiement en cours...';
+    afficherMessage('', '');
+
+    setTimeout(function () {
+      const reference = 'SIMU-' + Date.now();
+
+      // La commande passe au statut PAYEE (comme CommandeService.payer)
+      try { localStorage.setItem('djassafly_statut', 'PAYEE'); } catch (e) { /* rien */ }
+
+      document.getElementById('recuMontant').textContent = fcfa(totalAPayer);
+      document.getElementById('recuMethode').textContent = LIBELLES[methodeChoisie];
+      document.getElementById('recuReference').textContent = reference;
+
+      document.getElementById('zonePaiement').style.display = 'none';
+      document.getElementById('zoneConfirmation').style.display = '';
+    }, 900);
+  });
+</script>
+</body>
+</html>

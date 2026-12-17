@@ -49,6 +49,10 @@ public class CommandeService {
         if (commande.getArticles().isEmpty()) {
             throw new IllegalStateException("Le panier est vide.");
         }
+        if (!methode.equals("WAVE") && !methode.equals("ORANGE_MONEY")
+                && !methode.equals("MTN_MOMO") && !methode.equals("CARTE")) {
+            throw new IllegalStateException("Methode de paiement non reconnue.");
+        }
 
         // 3. le montant (articles + 10% + 500)
         int montant = panier.totalAPayer(commande);
@@ -177,4 +181,5 @@ public class CommandeService {
             throw new IllegalStateException("Erreur de connexion a la base : " + e.getMessage());
         }
     }
+
 }

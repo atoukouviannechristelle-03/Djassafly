@@ -13,6 +13,5 @@ public class PanierService {
         int frais = calculerFrais(articles);
         return articles + frais;
     }
-
 }
 

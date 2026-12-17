@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bleu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B2A6B"/>
+      <stop offset="1" stop-color="#2E3FA3"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E94F8A"/>
+      <stop offset="1" stop-color="#F472A6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- panneau gauche -->
+  <rect x="0" y="0" width="537" height="600" fill="url(#bleu)"/>
+  <rect x="0" y="0" width="537" height="6" fill="url(#rose)"/>
+
+  <!-- petit cercle decoratif -->
+  <circle cx="500" cy="60" r="120" fill="#FFFFFF" opacity="0.04"/>
+  <circle cx="60" cy="560" r="90" fill="#E94F8A" opacity="0.10"/>
+
+  <!-- logo + baseline -->
+  <text x="62" y="262" fill="#FFFFFF" font-size="44" font-weight="800" letter-spacing="-1">DjassaFly</text>
+  <rect x="62" y="280" width="56" height="4" rx="2" fill="#E94F8A"/>
+
+  <!-- accroche -->
+  <text x="62" y="332" fill="#FFFFFF" font-size="19" opacity="0.95">Le marché du monde entier, payé en</text>
+  <text x="62" y="360" fill="#FFFFFF" font-size="19" opacity="0.95">Mobile Money.</text>
+  <text x="62" y="398" fill="#FFFFFF" font-size="13" opacity="0.80">Collez un lien, payez en Mobile Money, suivez votre colis.</text>
+
+  <!-- panneau droit -->
+  <rect x="537" y="0" width="423" height="600" fill="#FDF3F7"/>
+
+  <!-- titre -->
+  <text x="577" y="178" fill="#1B2A6B" font-size="27" font-weight="800">Connexion</text>
+
+  <!-- champ telephone -->
+  <text x="577" y="221" fill="#3A3F55" font-size="12" font-weight="700">Téléphone</text>
+  <rect x="577" y="231" width="340" height="42" rx="8" fill="#FFFFFF" stroke="#EAD6E0" stroke-width="1.5"/>
+  <text x="594" y="257" fill="#9AA0B4" font-size="14">07 07 07 07 07</text>
+
+  <!-- champ mot de passe -->
+  <text x="577" y="304" fill="#3A3F55" font-size="12" font-weight="700">Mot de passe</text>
+  <rect x="577" y="314" width="340" height="42" rx="8" fill="#FFFFFF" stroke="#EAD6E0" stroke-width="1.5"/>
+  <text x="594" y="341" fill="#1F2340" font-size="17" letter-spacing="2">••••••••</text>
+
+  <!-- se souvenir + mot de passe oublie -->
+  <rect x="577" y="377" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#C9B6C2" stroke-width="1.5"/>
+  <text x="599" y="389" fill="#5B6070" font-size="12">Se souvenir de moi</text>
+  <text x="917" y="389" fill="#E94F8A" font-size="12" font-weight="600" text-anchor="end">Mot de passe oublié ?</text>
+
+  <!-- bouton -->
+  <rect x="577" y="414" width="340" height="46" rx="8" fill="url(#rose)"/>
+  <text x="747" y="443" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">Se connecter</text>
+
+  <!-- lien inscription -->
+  <text x="747" y="496" fill="#5B6070" font-size="13" text-anchor="middle">Pas de compte ? <tspan fill="#E94F8A" font-weight="700">Créer un compte</tspan></text>
+
+  <!-- note palette -->
+  <text x="747" y="560" fill="#B7A3AE" font-size="10" text-anchor="middle">Palette : bleu #1B2A6B / #2E3FA3 — rose #E94F8A</text>
+</svg>

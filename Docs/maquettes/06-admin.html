@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DjassaFly — Back-office commandes (maquette)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Barre latérale admin -->
+  <aside class="sidebar">
+    <div class="side-logo">DjassaFly</div>
+    <div class="side-trait"></div>
+
+    <p class="nav-titre">Back-office</p>
+    <nav class="nav">
+      <a class="nav-item active" href="06-admin.html"><span class="ico">📋</span> Commandes</a>
+    </nav>
+
+    <div class="side-user">
+      <div class="avatar">AD</div>
+      <div class="qui">
+        <strong>Admin DjassaFly</strong>
+        <small>Administrateur</small>
+        <a class="deconnexion" href="01-connexion.html">Se déconnecter</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Contenu -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Commandes</h1>
+        <p class="sous">Consultez les commandes des clients et faites avancer leur statut.</p>
+      </div>
+      <span class="badge b-payee" id="compteurTotal">0 commande</span>
+    </div>
+
+    <div class="admin-grid">
+
+      <!-- Liste + filtres -->
+      <div class="card">
+        <h2>Toutes les commandes</h2>
+        <div class="filtres" id="filtres"></div>
+        <div id="listeAdmin"></div>
+        <div class="vide" id="listeVide" style="display:none;">Aucune commande avec ce statut.</div>
+      </div>
+
+      <!-- Détail de la commande sélectionnée -->
+      <div class="card sticky" id="detailCarte"></div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  /* ---------- Les 6 statuts, dans l'ordre (comme StatutCommande.java) ---------- */
+  const STATUTS = [
+    { code: 'PANIER',         libelle: 'Panier',             badge: 'b-panier'   },
+    { code: 'PAYEE',          libelle: 'Payée',              badge: 'b-payee'    },
+    { code: 'ACHETEE',        libelle: 'Achetée',            badge: 'b-achetee'  },
+    { code: 'RECUE_ENTREPOT', libelle: "Reçue à l'entrepôt", badge: 'b-entrepot' },
+    { code: 'EXPEDIEE',       libelle: 'Expédiée',           badge: 'b-expediee' },
+    { code: 'ARRIVEE',        libelle: 'Arrivée',            badge: 'b-arrivee'  }
+  ];
+  const LIBELLES_METHODES = { WAVE: 'Wave', ORANGE_MONEY: 'Orange Money', MTN_MOMO: 'MTN MoMo', CARTE: 'Carte bancaire' };
+
+  function indexStatut(code) {
+    const i = STATUTS.findIndex(function (s) { return s.code === code; });
+    return i < 0 ? 0 : i;
+  }
+  function infoStatut(code) { return STATUTS[indexStatut(code)]; }
+
+  /* ---------- Données de la maquette ---------- */
+  const commandes = [
+    {
+      id: 3, date: '16/12/2026', statut: 'PAYEE',
+      client: { nom: 'Kone Awa', telephone: '0707070707', adresse: 'Cocody, Abidjan, Côte d\'Ivoire' },
+      articles: [
+        { nom: 'Robe', couleur: 'noire', taille: 'M', quantite: 1, prix: 125000 },
+        { nom: 'Sac',  couleur: 'beige', taille: 'U', quantite: 1, prix: 177500 }
+      ],
+      paiement: { methode: 'WAVE', reference: 'SIMU-1797428195580' }
+    },
+    {
+      id: 5, date: '16/12/2026', statut: 'RECUE_ENTREPOT',
+      client: { nom: "N'Guessan Paul", telephone: '0555550505', adresse: 'Marcory, Abidjan, Côte d\'Ivoire' },
+      articles: [
+        { nom: 'Casque audio', couleur: 'noir', taille: 'U', quantite: 1, prix: 90000 }
+      ],
+      paiement: { methode: 'ORANGE_MONEY', reference: 'SIMU-1797428197000' }
+    },
+    {
+      id: 4, date: '16/12/2026', statut: 'ACHETEE',
+      client: { nom: 'Traoré Ibrahim', telephone: '0505050505', adresse: 'Yopougon, Abidjan, Côte d\'Ivoire' },
+      articles: [
+        { nom: 'Montre', couleur: 'argent', taille: 'L', quantite: 1, prix: 45000 }
+      ],
+      paiement: { methode: 'MTN_MOMO', reference: 'SIMU-1797428196600' }
+    },
+    {
+      id: 6, date: '16/12/2026', statut: 'PANIER',
+      client: { nom: 'Kouassi Jean', telephone: '0777777777', adresse: 'Treichville, Abidjan, Côte d\'Ivoire' },
+      articles: [
+        { nom: 'T-shirt', couleur: 'blanc', taille: 'XL', quantite: 2, prix: 15000 }
+      ],
+      paiement: null
+    },
+    {
+      id: 2, date: '14/12/2026', statut: 'ARRIVEE',
+      client: { nom: 'Diallo Mariam', telephone: '0101010101', adresse: 'Bouaké, Gbêkê, Côte d\'Ivoire' },
+      articles: [
+        { nom: 'Chaussures', couleur: 'blanches', taille: '42', quantite: 1, prix: 60000 }
+      ],
+      paiement: { methode: 'CARTE', reference: 'SIMU-1797428196000' }
+    }
+  ];
+
+  let filtre = 'TOUTES';
+  let selectionId = 3;
+  let derniereAction = '';   // petit message à réafficher après re-rendu
+
+  /* ---------- Outils ---------- */
+  function fcfa(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA'; }
+  function esc(texte) {
+    return String(texte).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function calculerFrais(montantArticles) { return Math.round(montantArticles * 10 / 100) + 500; }
+  function totalCommande(c) {
+    const articles = c.articles.reduce(function (s, a) { return s + a.prix * a.quantite; }, 0);
+    return { articles: articles, frais: calculerFrais(articles), total: articles + calculerFrais(articles) };
+  }
+  function commandeSelectionnee() {
+    return commandes.find(function (c) { return c.id === selectionId; });
+  }
+
+  /* ---------- Filtres ---------- */
+  function rendreFiltres() {
+    const filtres = [{ code: 'TOUTES', libelle: 'Toutes' }].concat(
+      STATUTS.map(function (s) { return { code: s.code, libelle: s.libelle }; })
+    );
+    document.getElementById('filtres').innerHTML = filtres.map(function (f) {
+      const nb = f.code === 'TOUTES'
+        ? commandes.length
+        : commandes.filter(function (c) { return c.statut === f.code; }).length;
+      return '<button type="button" class="filtre' + (filtre === f.code ? ' active' : '') + '" data-filtre="' + f.code + '">' +
+        esc(f.libelle) + ' (' + nb + ')</button>';
+    }).join('');
+  }
+
+  /* ---------- Liste des commandes ---------- */
+  function rendreListe() {
+    const visibles = commandes.filter(function (c) {
+      return filtre === 'TOUTES' || c.statut === filtre;
+    });
+
+    document.getElementById('listeVide').style.display = visibles.length ? 'none' : '';
+    document.getElementById('compteurTotal').textContent = commandes.length + ' commande' + (commandes.length > 1 ? 's' : '');
+
+    document.getElementById('listeAdmin').innerHTML = visibles.map(function (c) {
+      const st = infoStatut(c.statut);
+      const t = totalCommande(c);
+      return '<button type="button" class="ligne-commande' + (c.id === selectionId ? ' selected' : '') + '" data-id="' + c.id + '">' +
+        '<div class="infos">' +
+          '<div class="num">Commande #' + c.id + '</div>' +
+          '<div class="client">' + esc(c.client.nom) + ' · ' + esc(c.date) + '</div>' +
+        '</div>' +
+        '<div class="droite-infos">' +
+          '<div class="montant">' + fcfa(t.total) + '</div>' +
+          '<span class="badge ' + st.badge + '">' + esc(st.libelle) + '</span>' +
+        '</div>' +
+      '</button>';
+    }).join('');
+  }
+
+  /* ---------- Détail de la commande sélectionnée ---------- */
+  function rendreDetail() {
+    const c = commandeSelectionnee();
+    if (!c) {
+      document.getElementById('detailCarte').innerHTML = '<div class="vide">Sélectionnez une commande dans la liste.</div>';
+      return;
+    }
+
+    const st = infoStatut(c.statut);
+    const idx = indexStatut(c.statut);
+    const t = totalCommande(c);
+
+    const lignes = c.articles.map(function (a) {
+      const det = [a.couleur, a.taille].filter(function (v) { return v; }).join(' · ');
+      return '<tr>' +
+        '<td><div class="art-nom">' + esc(a.nom) + '</div>' + (det ? '<div class="art-detail">' + esc(det) + '</div>' : '') + '</td>' +
+        '<td><span class="chip-qte">' + a.quantite + '</span></td>' +
+        '<td class="prix cell-droite">' + fcfa(a.prix * a.quantite) + '</td>' +
+      '</tr>';
+    }).join('');
+
+    const blocPaiement = c.paiement
+      ? '<div class="detail-ligne"><span class="cle">Moyen</span><span class="val">' + esc(LIBELLES_METHODES[c.paiement.methode] || c.paiement.methode) + '</span></div>' +
+        '<div class="detail-ligne"><span class="cle">Référence</span><span class="val">' + esc(c.paiement.reference) + '</span></div>' +
+        '<div class="detail-ligne"><span class="cle">Statut</span><span class="val" style="color:#1B7A4B;">REUSSI</span></div>'
+      : '<div class="detail-ligne"><span class="cle">Paiement</span><span class="val" style="color:#8A8FA3; font-weight:500;">Aucun paiement (panier)</span></div>';
+
+    const options = STATUTS
+      .filter(function (s) { return s.code !== c.statut; })
+      .map(function (s) {
+        const estPasse = indexStatut(s.code) < idx;
+        return '<option value="' + s.code + '">' + esc(s.libelle) + (estPasse ? ' (retour interdit)' : '') + '</option>';
+      }).join('');
+
+    const boutonAvancer = idx >= STATUTS.length - 1
+      ? '<button type="button" class="btn" data-action="avancer" disabled>Commande arrivée</button>'
+      : '<button type="button" class="btn" data-action="avancer">Avancer d\'une étape →</button>';
+
+    document.getElementById('detailCarte').innerHTML =
+      '<div class="detail-titre">' +
+        '<h2>Commande #' + c.id + '</h2>' +
+        '<span class="badge ' + st.badge + '">' + esc(st.libelle) + '</span>' +
+      '</div>' +
+
+      '<div class="bloc">' +
+        '<p class="bloc-titre">Client</p>' +
+        '<div class="detail-ligne"><span class="cle">Nom</span><span class="val">' + esc(c.client.nom) + '</span></div>' +
+        '<div class="detail-ligne"><span class="cle">Téléphone</span><span class="val">' + esc(c.client.telephone) + '</span></div>' +
+        '<div class="detail-ligne"><span class="cle">Adresse</span><span class="val">' + esc(c.client.adresse) + '</span></div>' +
+        '<div class="detail-ligne"><span class="cle">Date</span><span class="val">' + esc(c.date) + '</span></div>' +
+      '</div>' +
+
+      '<div class="bloc">' +
+        '<p class="bloc-titre">Articles</p>' +
+        '<table class="table">' +
+          '<thead><tr><th>Article</th><th>Qté</th><th class="cell-droite">Total</th></tr></thead>' +
+          '<tbody>' + lignes + '</tbody>' +
+        '</table>' +
+        '<div class="recap-ligne petit"><span>Total des articles</span><span>' + fcfa(t.articles) + '</span></div>' +
+        '<div class="recap-ligne petit"><span>Frais de service (10 % + 500 FCFA)</span><span>' + fcfa(t.frais) + '</span></div>' +
+        '<div class="recap-ligne recap-total" style="font-size:16px; padding-top:11px;"><span>Total</span><span style="font-size:17px;">' + fcfa(t.total) + '</span></div>' +
+      '</div>' +
+
+      '<div class="bloc">' +
+        '<p class="bloc-titre">Paiement</p>' +
+        blocPaiement +
+      '</div>' +
+
+      '<div class="actions-admin">' +
+        boutonAvancer +
+        '<select class="select-statut" id="selectStatut" aria-label="Changer le statut">' +
+          '<option value="">Aller à un statut…</option>' + options +
+        '</select>' +
+      '</div>' +
+      '<div class="message" id="messageAdmin" role="status" aria-live="polite"></div>';
+
+    if (derniereAction) {
+      const el = document.getElementById('messageAdmin');
+      el.textContent = derniereAction.texte;
+      el.className = 'message ' + derniereAction.type;
+    }
+  }
+
+  function rendreTout() {
+    rendreFiltres();
+    rendreListe();
+    rendreDetail();
+  }
+
+  function afficherMessageAdmin(texte, type) {
+    derniereAction = texte ? { texte: texte, type: type } : '';
+    const el = document.getElementById('messageAdmin');
+    if (el) {
+      el.textContent = texte;
+      el.className = 'message ' + (type || '');
+    }
+  }
+
+  /* ---------- Appliquer un nouveau statut (règles de CommandeService) ---------- */
+  function changerStatut(cibleCode, messageSucces) {
+    const c = commandeSelectionnee();
+    if (!c) return;
+    const ancien = c.statut;
+    c.statut = cibleCode;
+    derniereAction = { texte: messageSucces.replace(/\{ancien\}/g, ancien).replace(/\{nouveau\}/g, cibleCode), type: 'succes' };
+    rendreTout();
+  }
+
+  /* ---------- Clics dans la liste et les filtres ---------- */
+  document.getElementById('filtres').addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-filtre]');
+    if (!btn) return;
+    filtre = btn.dataset.filtre;
+    derniereAction = '';
+    rendreTout();
+  });
+
+  document.getElementById('listeAdmin').addEventListener('click', function (e) {
+    const item = e.target.closest('[data-id]');
+    if (!item) return;
+    selectionId = Number(item.dataset.id);
+    derniereAction = '';
+    rendreTout();
+  });
+
+  /* ---------- Actions sur le statut dans le détail ---------- */
+  document.getElementById('detailCarte').addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-action="avancer"]');
+    if (!btn) return;
+
+    const c = commandeSelectionnee();
+    const idx = indexStatut(c.statut);
+
+    if (idx >= STATUTS.length - 1) {
+      afficherMessageAdmin('La commande est deja arrivee.', 'erreur');
+      return;
+    }
+
+    const cible = STATUTS[idx + 1].code;
+    changerStatut(cible, 'Statut passé à {nouveau} (historique : {ancien} → {nouveau}).');
+  });
+
+  document.getElementById('detailCarte').addEventListener('change', function (e) {
+    const select = e.target.closest('#selectStatut');
+    if (!select) return;
+
+    const c = commandeSelectionnee();
+    const cible = select.value;
+    if (!cible) return;
+
+    const idxActuel = indexStatut(c.statut);
+    const idxCible = indexStatut(cible);
+
+    if (idxCible <= idxActuel) {
+      select.value = '';
+      afficherMessageAdmin('Retour en arriere interdit.', 'erreur');
+      return;
+    }
+
+    changerStatut(cible, 'Statut changé en {nouveau} (saut en avant : {ancien} → {nouveau}).');
+  });
+
+  rendreTout();
+</script>
+</body>
+</html>

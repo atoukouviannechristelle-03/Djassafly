@@ -53,11 +53,40 @@ public class CommandeDAO {
         }
     }
 
-    // ---------- COMMANDES D'UN CLIENT ----------
+    // ==================== AJOUTS : LECTURES POUR LE SUIVI ET L'ADMIN ====================
+
+    // Colonnes lues pour chaque commande (avec les infos du client)
+    // TO_CHAR transforme la date de la base en texte "jj/mm/aaaa" directement
+    private static final String COLONNES =
+            "c.id_commande, c.id_client, TO_CHAR(c.date_commande, 'DD/MM/YYYY') AS date_commande, "
+          + "c.montant_total, c.statut_commande, "
+          + "u.nom, u.prenom, u.telephone, cl.adresse, cl.ville, cl.pays ";
+
+    // Relie commande -> client -> utilisateur pour avoir le nom, telephone, adresse
+    private static final String TABLES =
+            "FROM commande c "
+          + "JOIN client cl ON cl.id_client = c.id_client "
+          + "JOIN utilisateur u ON u.id_utilisateur = cl.id_utilisateur ";
+
+    // Transforme une ligne SQL en objet Commande (utilise par les 3 lectures ci-dessous)
+    private Commande lire(ResultSet rs) throws SQLException {
+        Commande c = new Commande(rs.getInt("id_commande"), rs.getInt("id_client"));
+        c.setStatut(StatutCommande.valueOf(rs.getString("statut_commande")));
+        c.setDateCommande(rs.getString("date_commande"));
+        c.setMontantTotal(rs.getInt("montant_total"));
+        c.setNomClient(rs.getString("nom") + " " + rs.getString("prenom"));
+        c.setTelephoneClient(rs.getString("telephone"));
+        c.setAdresseClient(rs.getString("adresse") + ", "
+                + rs.getString("ville") + ", " + rs.getString("pays"));
+        return c;
+    }
+
+    // ---------- COMMANDES D'UN CLIENT (ecran 5 : Mes commandes) ----------
+    // AJOUT : on lit en plus la date et le montant total (avant : id + statut seulement)
     public ArrayList<Commande> trouverParClient(int idClient) throws SQLException {
         ArrayList<Commande> liste = new ArrayList<>();
-        String sql = "SELECT id_commande, id_client, statut_commande "
-                + "FROM commande WHERE id_client = ? ORDER BY id_commande";
+        String sql = "SELECT " + COLONNES + TABLES
+                + "WHERE c.id_client = ? ORDER BY c.id_commande";
 
         try (Connection cn = Database.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql)) {
@@ -66,14 +95,45 @@ public class CommandeDAO {
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    Commande c = new Commande(
-                            rs.getInt("id_commande"),
-                            rs.getInt("id_client"));
-                    c.setStatut(StatutCommande.valueOf(rs.getString("statut_commande")));
-                    liste.add(c);
+                    liste.add(lire(rs));
                 }
             }
         }
         return liste;
+    }
+
+    // ---------- AJOUT : ADMIN - TOUTES LES COMMANDES (ecran 6) ----------
+    public ArrayList<Commande> trouverToutes() throws SQLException {
+        ArrayList<Commande> liste = new ArrayList<>();
+        // les plus recentes d'abord
+        String sql = "SELECT " + COLONNES + TABLES + "ORDER BY c.id_commande DESC";
+
+        try (Connection cn = Database.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                liste.add(lire(rs));
+            }
+        }
+        return liste;
+    }
+
+    // ---------- AJOUT : ADMIN - UNE COMMANDE PAR SON ID (detail) ----------
+    public Commande trouverParId(int idCommande) throws SQLException {
+        String sql = "SELECT " + COLONNES + TABLES + "WHERE c.id_commande = ?";
+
+        try (Connection cn = Database.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+
+            ps.setInt(1, idCommande);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return lire(rs);
+                }
+            }
+        }
+        return null;
     }
 }

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bleu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B2A6B"/><stop offset="1" stop-color="#2E3FA3"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E94F8A"/><stop offset="1" stop-color="#F472A6"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="900" fill="#FDF3F7"/>
+
+  <!-- barre latérale -->
+  <rect x="0" y="0" width="252" height="900" fill="url(#bleu)"/>
+  <rect x="0" y="0" width="252" height="5" fill="url(#rose)"/>
+  <circle cx="240" cy="870" r="110" fill="#E94F8A" opacity="0.13"/>
+  <text x="26" y="58" fill="#FFFFFF" font-size="28" font-weight="800" letter-spacing="-0.6">DjassaFly</text>
+  <rect x="26" y="70" width="46" height="4" rx="2" fill="#F472A6"/>
+  <text x="28" y="116" fill="#FFFFFF" opacity="0.5" font-size="10.5" font-weight="700" letter-spacing="1.2">MON ESPACE</text>
+
+  <circle cx="40" cy="154" r="5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="54" y="159" fill="#FFFFFF" opacity="0.82" font-size="14.5" font-weight="600">Mon panier</text>
+
+  <rect x="18" y="178" width="216" height="44" rx="10" fill="#FFFFFF" opacity="0.15"/>
+  <rect x="18" y="188" width="4" height="24" rx="2" fill="#F472A6"/>
+  <circle cx="40" cy="200" r="5" fill="#F7B8D3"/>
+  <text x="54" y="205" fill="#FFFFFF" font-size="14.5" font-weight="700">Paiement</text>
+
+  <circle cx="40" cy="248" r="5" fill="#FFFFFF" opacity="0.4"/>
+  <text x="54" y="253" fill="#FFFFFF" opacity="0.82" font-size="14.5" font-weight="600">Mes commandes</text>
+
+  <line x1="20" y1="806" x2="232" y2="806" stroke="#FFFFFF" opacity="0.16"/>
+  <circle cx="44" cy="840" r="19" fill="url(#rose)"/>
+  <text x="44" y="845" fill="#FFFFFF" font-size="12" font-weight="800" text-anchor="middle">KA</text>
+  <text x="74" y="836" fill="#FFFFFF" font-size="13" font-weight="700">Kone Awa</text>
+  <text x="74" y="853" fill="#F7B8D3" font-size="11">Client · 0707070707</text>
+
+  <!-- en-tête -->
+  <text x="296" y="76" fill="#1B2A6B" font-size="30" font-weight="800">Paiement</text>
+  <text x="296" y="102" fill="#5B6070" font-size="14">Réglez votre commande en Mobile Money ou par carte bancaire.</text>
+  <rect x="1218" y="54" width="184" height="38" rx="9" fill="#FFFFFF" stroke="#EAD6E0" stroke-width="1.5"/>
+  <text x="1310" y="78" fill="#1B2A6B" font-size="13.5" font-weight="700" text-anchor="middle">← Retour au panier</text>
+
+  <!-- récapitulatif -->
+  <rect x="296" y="134" width="700" height="390" rx="16" fill="#FFFFFF" stroke="#F0E1E9" stroke-width="1.5"/>
+  <text x="320" y="172" fill="#1B2A6B" font-size="17" font-weight="800">Récapitulatif de la commande</text>
+
+  <text x="320" y="220" fill="#1F2340" font-size="14" font-weight="700">Robe <tspan fill="#8A8FA3" font-weight="400">(noire · M) × 1</tspan></text>
+  <text x="972" y="220" fill="#1F2340" font-size="14" font-weight="700" text-anchor="end">125 000 FCFA</text>
+  <text x="320" y="250" fill="#1F2340" font-size="14" font-weight="700">Sac <tspan fill="#8A8FA3" font-weight="400">(beige · U) × 1</tspan></text>
+  <text x="972" y="250" fill="#1F2340" font-size="14" font-weight="700" text-anchor="end">177 500 FCFA</text>
+
+  <line x1="320" y1="282" x2="972" y2="282" stroke="#F3E8EE"/>
+  <text x="320" y="318" fill="#5B6070" font-size="14">Total des articles</text>
+  <text x="972" y="318" fill="#1F2340" font-size="14" font-weight="700" text-anchor="end">302 500 FCFA</text>
+  <text x="320" y="352" fill="#5B6070" font-size="14">Frais de service <tspan fill="#8A8FA3" font-size="11.5">(10 % + 500 FCFA)</tspan></text>
+  <text x="972" y="352" fill="#1F2340" font-size="14" font-weight="700" text-anchor="end">30 750 FCFA</text>
+  <line x1="320" y1="378" x2="972" y2="378" stroke="#EAD6E0" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="320" y="416" fill="#1B2A6B" font-size="19" font-weight="800">Total à payer</text>
+  <text x="972" y="418" fill="#E94F8A" font-size="23" font-weight="800" text-anchor="end">333 250 FCFA</text>
+
+  <text x="320" y="458" fill="#8A8FA3" font-size="12">Commande #3 · Client Kone Awa · 0707070707</text>
+
+  <!-- moyen de paiement -->
+  <rect x="1022" y="134" width="380" height="520" rx="16" fill="#FFFFFF" stroke="#F0E1E9" stroke-width="1.5"/>
+  <text x="1046" y="172" fill="#1B2A6B" font-size="17" font-weight="800">Moyen de paiement</text>
+
+  <!-- Wave sélectionné -->
+  <rect x="1046" y="194" width="160" height="66" rx="12" fill="#FEF3F7" stroke="#E94F8A" stroke-width="1.5"/>
+  <rect x="1058" y="208" width="38" height="38" rx="10" fill="#FDF3F7"/>
+  <text x="1077" y="233" fill="#1B6FE3" font-size="15" font-weight="800" text-anchor="middle">W</text>
+  <text x="1106" y="224" fill="#1F2340" font-size="13" font-weight="700">Wave</text>
+  <text x="1106" y="240" fill="#8A8FA3" font-size="11">Mobile Money</text>
+
+  <!-- Orange Money -->
+  <rect x="1220" y="194" width="158" height="66" rx="12" fill="#FFFFFF" stroke="#EAD6E0" stroke-width="1.5"/>
+  <rect x="1232" y="208" width="38" height="38" rx="10" fill="#FDF3F7"/>
+  <text x="1251" y="233" fill="#F07A1A" font-size="13" font-weight="800" text-anchor="middle">OM</text>
+  <text x="1280" y="224" fill="#1F2340" font-size="12.5" font-weight="700">Orange Money</text>
+  <text x="1280" y="240" fill="#8A8FA3" font-size="11">Mobile Money</text>
+
+  <!-- MTN MoMo -->
+  <rect x="1046" y="272" width="160" height="66" rx="12" fill="#FFFFFF" stroke="#EAD6E0" stroke-width="1.5"/>
+  <rect x="1058" y="286" width="38" height="38" rx="10" fill="#FDF3F7"/>
+  <text x="1077" y="311" fill="#C9A200" font-size="15" font-weight="800" text-anchor="middle">M</text>
+  <text x="1106" y="302" fill="#1F2340" font-size="13" font-weight="700">MTN MoMo</text>
+  <text x="1106" y="318" fill="#8A8FA3" font-size="11">Mobile Money</text>
+
+  <!-- Carte bancaire -->
+  <rect x="1220" y="272" width="158" height="66" rx="12" fill="#FFFFFF" stroke="#EAD6E0" stroke-width="1.5"/>
+  <rect x="1232" y="286" width="38" height="38" rx="10" fill="#FDF3F7"/>
+  <text x="1251" y="311" fill="#2E3FA3" font-size="13" font-weight="800" text-anchor="middle">CB</text>
+  <text x="1280" y="302" fill="#1F2340" font-size="12" font-weight="700">Carte bancaire</text>
+  <text x="1280" y="318" fill="#8A8FA3" font-size="11">Visa / Mastercard</text>
+
+  <rect x="1046" y="376" width="332" height="50" rx="9" fill="url(#rose)"/>
+  <text x="1212" y="407" fill="#FFFFFF" font-size="15.5" font-weight="700" text-anchor="middle">Payer 333 250 FCFA</text>
+
+  <text x="1046" y="464" fill="#8A8FA3" font-size="11.5">Paiement simulé pour la maquette : aucune somme réelle</text>
+  <text x="1046" y="480" fill="#8A8FA3" font-size="11.5">n'est débitée. En vrai, le Front appellera</text>
+  <text x="1046" y="496" fill="#8A8FA3" font-size="11.5">CommandeService.payer(commande, méthode).</text>
+
+  <!-- aperçu de la confirmation -->
+  <rect x="1022" y="676" width="380" height="170" rx="16" fill="#FFFFFF" stroke="#F0E1E9" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1046" y="704" fill="#E94F8A" font-size="10.5" font-weight="800" letter-spacing="0.7">APRÈS PAIEMENT (ÉTAT DE CONFIRMATION)</text>
+  <circle cx="1074" cy="746" r="22" fill="url(#rose)"/>
+  <text x="1074" y="754" fill="#FFFFFF" font-size="20" font-weight="800" text-anchor="middle">✓</text>
+  <text x="1108" y="742" fill="#1B2A6B" font-size="15.5" font-weight="800">Paiement réussi</text>
+  <text x="1108" y="760" fill="#5B6070" font-size="11.5">Statut commande : PAYEE · Statut paiement : REUSSI</text>
+  <text x="1046" y="798" fill="#5B6070" font-size="11.5">Référence : SIMU-1797428195580 · Wave</text>
+  <text x="1046" y="818" fill="#2E3FA3" font-size="12" font-weight="700">Voir mes commandes →</text>
+</svg>

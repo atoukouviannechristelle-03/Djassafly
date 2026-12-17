@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DjassaFly — Mon panier (maquette)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Barre latérale client -->
+  <aside class="sidebar">
+    <div class="side-logo">DjassaFly</div>
+    <div class="side-trait"></div>
+
+    <p class="nav-titre">Mon espace</p>
+    <nav class="nav">
+      <a class="nav-item active" href="03-panier.html"><span class="ico">🛒</span> Mon panier</a>
+      <a class="nav-item" href="04-paiement.html"><span class="ico">💳</span> Paiement</a>
+      <a class="nav-item" href="05-suivi.html"><span class="ico">📦</span> Mes commandes</a>
+    </nav>
+
+    <div class="side-user">
+      <div class="avatar">KA</div>
+      <div class="qui">
+        <strong>Kone Awa</strong>
+        <small>Client · 0707070707</small>
+        <a class="deconnexion" href="01-connexion.html">Se déconnecter</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Contenu -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Mon panier</h1>
+        <p class="sous">Collez le lien d'un article, choisissez taille et couleur — on s'occupe du reste.</p>
+      </div>
+    </div>
+
+    <div class="grille-2">
+
+      <!-- Colonne gauche -->
+      <div class="col">
+
+        <!-- Ajouter un article -->
+        <div class="card">
+          <h2>Ajouter un article</h2>
+          <form id="formArticle" novalidate>
+            <div class="champ">
+              <label for="artLien">Lien du produit</label>
+              <input type="text" id="artLien" placeholder="https://exemple.ci/robe">
+            </div>
+
+            <div class="champ">
+              <label for="artNom">Nom de l'article</label>
+              <input type="text" id="artNom" placeholder="Robe">
+            </div>
+
+            <div class="grille-champs">
+              <div class="champ">
+                <label for="artCouleur">Couleur</label>
+                <input type="text" id="artCouleur" placeholder="noire">
+              </div>
+              <div class="champ">
+                <label for="artTaille">Taille</label>
+                <input type="text" id="artTaille" placeholder="M">
+              </div>
+            </div>
+
+            <div class="grille-champs">
+              <div class="champ">
+                <label for="artPrix">Prix unitaire (FCFA)</label>
+                <input type="number" id="artPrix" min="0" step="1" placeholder="125000">
+              </div>
+              <div class="champ">
+                <label for="artQuantite">Quantité</label>
+                <input type="number" id="artQuantite" min="1" step="1" value="1">
+              </div>
+            </div>
+
+            <button type="submit" class="btn" style="width:100%;">+ Ajouter au panier</button>
+            <div class="message" id="messageArticle" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Liste des articles -->
+        <div class="card">
+          <h2>Articles du panier <span class="badge b-payee" id="compteurArticles">0 article</span></h2>
+          <div id="zoneTable">
+            <table class="table" id="tablePanier">
+              <thead>
+                <tr>
+                  <th>Article</th>
+                  <th>Prix unitaire</th>
+                  <th>Qté</th>
+                  <th class="cell-droite">Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="lignesPanier"></tbody>
+            </table>
+          </div>
+          <div class="vide" id="panierVide" style="display:none;">Votre panier est vide. Ajoutez un article avec le formulaire ci-dessus.</div>
+        </div>
+
+      </div>
+
+      <!-- Colonne droite : récapitulatif -->
+      <div class="col">
+        <div class="card sticky">
+          <h2>Récapitulatif</h2>
+
+          <div class="recap-ligne">
+            <span>Total des articles</span>
+            <span id="totalArticles">0 FCFA</span>
+          </div>
+          <div class="recap-ligne">
+            <span>Frais de service <small style="color:#8A8FA3;">(10 % + 500 FCFA)</small></span>
+            <span id="fraisService">0 FCFA</span>
+          </div>
+          <div class="recap-ligne recap-total">
+            <span>Total à payer</span>
+            <span id="totalAPayer">0 FCFA</span>
+          </div>
+
+          <button type="button" class="btn btn-large" id="btnPayer" style="margin-top:18px;">
+            Passer au paiement →
+          </button>
+          <div class="message" id="messageRecap" role="status" aria-live="polite"></div>
+
+          <p class="note">Les frais de service couvrent la prise en charge de votre commande : 10 % du total des articles + 500 FCFA.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  /* ---------- Données de la maquette (mêmes exemples que Main.java) ---------- */
+  const PANIER_DEFAUT = [
+    { lien: 'https://exemple.ci/robe', nom: 'Robe', couleur: 'noire', taille: 'M', prix: 125000, quantite: 1 },
+    { lien: 'https://exemple.ci/sac',  nom: 'Sac',  couleur: 'beige', taille: 'U', prix: 177500, quantite: 1 }
+  ];
+
+  function chargerPanier() {
+    try {
+      const brut = localStorage.getItem('djassafly_panier');
+      if (brut !== null) {
+        const p = JSON.parse(brut);
+        if (Array.isArray(p)) return p;
+      }
+    } catch (e) { /* stockage indisponible : on garde le panier par défaut */ }
+    return PANIER_DEFAUT.map(function (a) { return Object.assign({}, a); });
+  }
+
+  function sauverPanier() {
+    try { localStorage.setItem('djassafly_panier', JSON.stringify(panier)); } catch (e) { /* rien */ }
+  }
+
+  let panier = chargerPanier();
+
+  /* ---------- Outils d'affichage ---------- */
+  function fcfa(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+  }
+  function calculerFrais(montantArticles) {
+    return Math.round(montantArticles * 10 / 100) + 500;
+  }
+  function esc(texte) {
+    return String(texte).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  const lignes = document.getElementById('lignesPanier');
+  const table = document.getElementById('tablePanier');
+  const vide = document.getElementById('panierVide');
+  const compteur = document.getElementById('compteurArticles');
+  const msgArticle = document.getElementById('messageArticle');
+  const msgRecap = document.getElementById('messageRecap');
+
+  function afficherMessage(el, texte, type) {
+    el.textContent = texte;
+    el.className = 'message ' + (type || '');
+  }
+
+  /* ---------- Affichage du panier ---------- */
+  function rendrePanier() {
+    const totalArticles = panier.reduce(function (s, a) { return s + a.prix * a.quantite; }, 0);
+    const nbUnites = panier.reduce(function (s, a) { return s + a.quantite; }, 0);
+    const frais = panier.length ? calculerFrais(totalArticles) : 0;
+
+    lignes.innerHTML = panier.map(function (a, i) {
+      const details = [a.couleur, a.taille].filter(function (v) { return v; }).join(' · ');
+      return '<tr>' +
+        '<td>' +
+          '<div class="art-nom">' + esc(a.nom) + '</div>' +
+          (details ? '<div class="art-detail">' + esc(details) + '</div>' : '') +
+          (a.lien ? '<a class="art-lien" href="' + esc(a.lien) + '" target="_blank" rel="noopener" title="' + esc(a.lien) + '">' + esc(a.lien) + '</a>' : '') +
+        '</td>' +
+        '<td class="prix">' + fcfa(a.prix) + '</td>' +
+        '<td><span class="chip-qte">' + a.quantite + '</span></td>' +
+        '<td class="prix cell-droite">' + fcfa(a.prix * a.quantite) + '</td>' +
+        '<td style="text-align:right;"><button type="button" class="suppr" data-index="' + i + '" title="Retirer cet article">✕</button></td>' +
+      '</tr>';
+    }).join('');
+
+    table.style.display = panier.length ? '' : 'none';
+    vide.style.display = panier.length ? 'none' : '';
+    compteur.textContent = nbUnites + (nbUnites > 1 ? ' articles' : ' article');
+    compteur.className = 'badge ' + (panier.length ? 'b-payee' : 'b-panier');
+
+    document.getElementById('totalArticles').textContent = fcfa(totalArticles);
+    document.getElementById('fraisService').textContent = fcfa(frais);
+    document.getElementById('totalAPayer').textContent = fcfa(totalArticles + frais);
+
+    sauverPanier();
+  }
+
+  /* ---------- Retirer un article ---------- */
+  lignes.addEventListener('click', function (e) {
+    const btn = e.target.closest('.suppr');
+    if (!btn) return;
+    panier.splice(Number(btn.dataset.index), 1);
+    afficherMessage(msgRecap, '', '');
+    rendrePanier();
+  });
+
+  /* ---------- Ajouter un article ---------- */
+  document.getElementById('formArticle').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const lien = document.getElementById('artLien').value.trim();
+    const nom = document.getElementById('artNom').value.trim();
+    const couleur = document.getElementById('artCouleur').value.trim();
+    const taille = document.getElementById('artTaille').value.trim();
+    const prix = Number(document.getElementById('artPrix').value);
+    const quantite = Number(document.getElementById('artQuantite').value);
+
+    if (nom === '') {
+      afficherMessage(msgArticle, "Renseigne le nom de l'article.", 'erreur'); return;
+    }
+    if (!Number.isInteger(prix) || prix <= 0) {
+      afficherMessage(msgArticle, 'Indique un prix valide en FCFA (nombre entier positif).', 'erreur'); return;
+    }
+    if (!Number.isInteger(quantite) || quantite < 1) {
+      afficherMessage(msgArticle, 'La quantite doit etre au moins 1.', 'erreur'); return;
+    }
+
+    panier.push({ lien: lien, nom: nom, couleur: couleur, taille: taille, prix: prix, quantite: quantite });
+    rendrePanier();
+
+    this.reset();
+    document.getElementById('artQuantite').value = 1;
+    afficherMessage(msgArticle, nom + ' ajouté au panier.', 'succes');
+    afficherMessage(msgRecap, '', '');
+    document.getElementById('artLien').focus();
+  });
+
+  /* ---------- Passer au paiement ---------- */
+  document.getElementById('btnPayer').addEventListener('click', function () {
+    if (panier.length === 0) {
+      afficherMessage(msgRecap, 'Le panier est vide.', 'erreur');
+      return;
+    }
+    sauverPanier();
+    // window.name reste disponible d'une page à l'autre dans le même onglet
+    try { window.name = 'djassafly_panier=' + JSON.stringify(panier); } catch (e) { /* rien */ }
+    window.location.href = '04-paiement.html';
+  });
+
+  rendrePanier();
+</script>
+</body>
+</html>

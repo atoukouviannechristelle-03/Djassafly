@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DjassaFly — Maquettes</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .galerie-page { max-width: 1240px; margin: 0 auto; padding: 36px 24px 60px; }
+  .galerie-entete { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  .galerie-logo {
+    background: linear-gradient(135deg, #1B2A6B, #2E3FA3);
+    color: #fff; font-weight: 800; font-size: 24px; letter-spacing: -0.5px;
+    padding: 10px 18px; border-radius: 12px;
+  }
+  .galerie-entete h1 { color: #1B2A6B; font-size: 28px; margin: 0; }
+  .galerie-intro { color: #5B6070; font-size: 14.5px; margin: 6px 0 28px; }
+  .galerie-grille { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .vignette {
+    background: #fff; border: 1px solid #F0E1E9; border-radius: 16px;
+    overflow: hidden; box-shadow: 0 8px 24px rgba(27,42,107,0.05);
+    display: flex; flex-direction: column;
+  }
+  .vignette .apercu {
+    display: block; background: #FDF3F7; border-bottom: 1px solid #F0E1E9;
+    aspect-ratio: 16 / 10; overflow: hidden;
+  }
+  .vignette .apercu img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+  .vignette .infos { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .vignette .num {
+    display: inline-block; background: #FDF3F7; color: #E94F8A; font-weight: 800;
+    font-size: 11px; letter-spacing: 0.8px; padding: 4px 9px; border-radius: 999px;
+    width: fit-content;
+  }
+  .vignette h2 { margin: 0; font-size: 19px; color: #1B2A6B; }
+  .vignette p { margin: 0; color: #5B6070; font-size: 13.5px; line-height: 1.5; flex: 1; }
+  .vignette .liens { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .vignette .liens .btn { text-decoration: none; }
+  .galerie-note {
+    margin-top: 28px; background: #fff; border: 1px dashed #EAD6E0;
+    border-radius: 14px; padding: 18px 20px; font-size: 13.5px; color: #5B6070; line-height: 1.6;
+  }
+  .galerie-note strong { color: #1B2A6B; }
+  @media (max-width: 860px) { .galerie-grille { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="galerie-page">
+
+  <div class="galerie-entete">
+    <div class="galerie-logo">DjassaFly</div>
+    <h1>Maquettes de l'application</h1>
+  </div>
+  <p class="galerie-intro">
+    6 écrans pour la V1 (5 côté client + 1 back-office), construits à partir de ce qui est codé dans le backend.
+    Chaque écran existe en 2 versions : <strong>HTML</strong> (cliquable, champs qui marchent) et <strong>SVG</strong> (à importer dans Figma).
+  </p>
+
+  <div class="galerie-grille">
+
+    <div class="vignette">
+      <a class="apercu" href="01-connexion.html"><img src="01-connexion.svg" alt="Aperçu Connexion"></a>
+      <div class="infos">
+        <span class="num">ÉCRAN 01</span>
+        <h2>Connexion</h2>
+        <p>Téléphone + mot de passe. Vérifie les champs, œil pour afficher le mot de passe, messages d'erreur venant de <em>AuthService.connecter</em>.</p>
+        <div class="liens">
+          <a class="btn btn-sm" href="01-connexion.html">Ouvrir l'HTML →</a>
+          <a class="btn btn-ghost btn-sm" href="01-connexion.svg" target="_blank">SVG pour Figma</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="vignette">
+      <a class="apercu" href="02-inscription.html"><img src="02-inscription.svg" alt="Aperçu Inscription"></a>
+      <div class="infos">
+        <span class="num">ÉCRAN 02</span>
+        <h2>Inscription</h2>
+        <p>Nom, prénom, email, téléphone, mot de passe + adresse de livraison (adresse, ville, pays). Refuse un numéro déjà utilisé comme <em>AuthService.inscrire</em>.</p>
+        <div class="liens">
+          <a class="btn btn-sm" href="02-inscription.html">Ouvrir l'HTML →</a>
+          <a class="btn btn-ghost btn-sm" href="02-inscription.svg" target="_blank">SVG pour Figma</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="vignette">
+      <a class="apercu" href="03-panier.html"><img src="03-panier.svg" alt="Aperçu Mon panier"></a>
+      <div class="infos">
+        <span class="num">ÉCRAN 03</span>
+        <h2>Mon panier</h2>
+        <p>Coller un lien, ajouter un article (nom, couleur, taille, prix, quantité), retirer une ligne, puis voir le total, les frais (10 % + 500 FCFA) et le total à payer.</p>
+        <div class="liens">
+          <a class="btn btn-sm" href="03-panier.html">Ouvrir l'HTML →</a>
+          <a class="btn btn-ghost btn-sm" href="03-panier.svg" target="_blank">SVG pour Figma</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="vignette">
+      <a class="apercu" href="04-paiement.html"><img src="04-paiement.svg" alt="Aperçu Paiement"></a>
+      <div class="infos">
+        <span class="num">ÉCRAN 04</span>
+        <h2>Paiement</h2>
+        <p>Récapitulatif de la commande + choix Wave / Orange Money / MTN MoMo / Carte. Après paiement : référence de type <em>SIMU-…</em>, statut REUSSI, commande passée à PAYEE.</p>
+        <div class="liens">
+          <a class="btn btn-sm" href="04-paiement.html">Ouvrir l'HTML →</a>
+          <a class="btn btn-ghost btn-sm" href="04-paiement.svg" target="_blank">SVG pour Figma</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="vignette">
+      <a class="apercu" href="05-suivi.html"><img src="05-suivi.svg" alt="Aperçu Mes commandes"></a>
+      <div class="infos">
+        <span class="num">ÉCRAN 05</span>
+        <h2>Mes commandes (suivi client)</h2>
+        <p>Une carte par commande avec la barre des 6 étapes : PANIER → PAYEE → ACHETEE → RECUE_ENTREPOT → EXPEDIEE → ARRIVEE. Bouton démo pour simuler l'admin.</p>
+        <div class="liens">
+          <a class="btn btn-sm" href="05-suivi.html">Ouvrir l'HTML →</a>
+          <a class="btn btn-ghost btn-sm" href="05-suivi.svg" target="_blank">SVG pour Figma</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="vignette">
+      <a class="apercu" href="06-admin.html"><img src="06-admin.svg" alt="Aperçu Back-office commandes"></a>
+      <div class="infos">
+        <span class="num">ÉCRAN 06</span>
+        <h2>Back-office — Commandes (admin)</h2>
+        <p>Liste filtrable par statut + détail de la commande (client, articles, paiement). Bouton « Avancer d'une étape » ou saut en avant ; retour en arrière refusé.</p>
+        <div class="liens">
+          <a class="btn btn-sm" href="06-admin.html">Ouvrir l'HTML →</a>
+          <a class="btn btn-ghost btn-sm" href="06-admin.svg" target="_blank">SVG pour Figma</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="galerie-note">
+    <strong>Comment utiliser :</strong> clique sur « Ouvrir l'HTML » pour tester l'écran dans le navigateur (les champs et boutons fonctionnent, les données sont fictives).
+    Pour Figma, télécharge le <strong>SVG</strong> et glisse-le dans un cadre 1440 × 900 (ou 960 × 600 pour Connexion).
+    <br><strong>Palette :</strong> bleu <code>#1B2A6B</code> / <code>#2E3FA3</code> — rose <code>#E94F8A</code> / <code>#F472A6</code> — fond <code>#FDF3F7</code>.
+  </div>
+</div>
+</body>
+</html>

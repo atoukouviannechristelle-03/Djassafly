@@ -1,0 +1,47 @@
+@charset "UTF-8";
+
+.auth-root {-fx-background-color: #FDF3F7;}
+.auth-left {
+    -fx-background-color: linear-gradient(to bottom right, #1B2A6B, #2E3FA3);
+    -fx-padding: 0 80 0 80;
+}
+.auth-bar {-fx-background-color: linear-gradient(to right, #E94F8A, #F472A6);}
+.auth-logo {-fx-text-fill: white; -fx-font-size: 64px; -fx-font-weight: 800;}
+.auth-trait {-fx-background-color: #E94F8A; -fx-background-radius: 3;}
+.auth-accroche {-fx-text-fill: white; -fx-font-size: 26px;}
+.auth-sous {-fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 15px;}
+.auth-right {-fx-background-color: #FDF3F7;}
+.auth-titre {-fx-text-fill: #1B2A6B; -fx-font-size: 34px; -fx-font-weight: 800;}
+.auth-scroll {-fx-background-color: transparent;}
+.champ-label {-fx-text-fill: #3A3F55; -fx-font-size: 13px; -fx-font-weight: bold;}
+.section-titre {-fx-text-fill: #E94F8A; -fx-font-size: 12px; -fx-font-weight: 800;}
+.text-field, .password-field {
+    -fx-background-color: white;
+    -fx-background-radius: 9;
+    -fx-border-color: #EAD6E0;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 9;
+    -fx-pref-height: 46;
+    -fx-padding: 0 14 0 14;
+    -fx-prompt-text-fill: #9AA0B4;
+    -fx-text-fill: #1F2340;
+}
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #E94F8A;
+    -fx-effect: dropshadow(gaussian, rgba(233,79,138,0.25), 8, 0.4, 0, 0);
+}
+.oeil {-fx-background-color: transparent; -fx-cursor: hand; -fx-opacity: 0.55;}
+.lien-rose {-fx-text-fill: #E94F8A; -fx-font-weight: bold; -fx-background-color: transparent;}
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #E94F8A, #F472A6);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-background-radius: 9;
+    -fx-pref-height: 46;
+    -fx-cursor: hand;
+}
+.btn-large {-fx-pref-height: 52; -fx-font-size: 16px;}
+.msg {-fx-font-weight: bold; -fx-font-size: 13.5px; -fx-padding: 11 12; -fx-background-radius: 8;}
+.msg-erreur {-fx-text-fill: #C22B5B; -fx-background-color: #FDE7EF;}
+.msg-succes {-fx-text-fill: #1B7A4B; -fx-background-color: #E4F6EC;}

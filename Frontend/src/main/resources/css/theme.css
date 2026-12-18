@@ -1,0 +1,101 @@
+@charset "UTF-8";
+
+.root {
+    -djf-bg: #FDF3F7;
+    -djf-navy: #1B2A6B;
+    -djf-blue: #2E3FA3;
+    -djf-pink: #E94F8A;
+    -djf-pink-light: #F472A6;
+    -djf-text: #1F2340;
+    -djf-muted: #5B6070;
+    -djf-discrete: #8A8FA3;
+    -djf-border: #EAD6E0;
+    -djf-card-border: #F0E1E9;
+    -djf-success: #1B7A4B;
+    -fx-font-family: "Inter", "Segoe UI", "Arial";
+    -fx-text-fill: #1F2340;
+    -fx-background-color: #FDF3F7;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.page-scroll, .auth-scroll, .invisible-scroll {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.page-scroll > .viewport, .auth-scroll > .viewport,
+.invisible-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+    -fx-pref-width: 8;
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #EAD6E0;
+    -fx-background-radius: 8;
+}
+
+.scroll-bar:horizontal {
+    -fx-pref-height: 0;
+    -fx-opacity: 0;
+}
+
+.page {
+    -fx-background-color: #FDF3F7;
+}
+
+.page-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1B2A6B;
+}
+
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #5A6675;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #F0E1E9;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(27,36,48,0.08), 12, 0.1, 0, 3);
+}
+
+.card-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #E94F8A, #F472A6);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16;
+}
+
+.primary-button:hover {
+    -fx-opacity: 0.94;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5A6675;
+}
+
+.error-message {
+    -fx-text-fill: #D64545;
+    -fx-font-size: 12px;
+}
+
+.success-message {
+    -fx-text-fill: #1F9D55;
+}

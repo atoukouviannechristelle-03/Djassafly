@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.StackPane?>
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:id="root" fx:controller="com.djassafly.ui.transitaire.TransitaireHistoryController"
+           userData="TRANSITAIRE_HISTORY"/>
